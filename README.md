@@ -1,8 +1,8 @@
-# Nemu-x Devlog
+# nemux.dev
 
-English dev blog by [Nemu-x](https://github.com/Nemu-x) — release notes and dev updates. SlothClash and ClashFest today; more from the Nemux ecosystem as it grows.
+Home of the open-source apps by [Nemu-x](https://github.com/Nemu-x): SlothClash, ClashFest and SwissKnife for MS Graph — project pages, release notes and dev updates.
 
-**Live site:** [nemu-x.github.io/nemux-pages](https://nemu-x.github.io/nemux-pages/)
+**Live site:** [nemux.dev](https://nemux.dev/)
 
 Built with [Litos](https://github.com/Dnzzk2/Litos) (Astro 5 + React + TailwindCSS).
 
@@ -18,7 +18,7 @@ pnpm install
 pnpm dev
 ```
 
-Open [http://localhost:4321/nemux-pages/](http://localhost:4321/nemux-pages/).
+Open [http://localhost:4321/](http://localhost:4321/).
 
 ## Add a post (60 seconds)
 
@@ -45,7 +45,7 @@ Use: `nemux`, `slothclash`, `clashfest`, `swissknife`, `release`
 
 ## Automatic release posts
 
-`.github/workflows/sync-releases.yml` runs every 6 hours (and on manual dispatch): it checks GitHub releases of SlothClash, ClashFest, and SwissKnife-for-MS-Graph via `scripts/sync-releases.ts`, creates a post for each new release, refreshes star/fork counts on project cards, commits, and triggers the Pages deploy. Manually written posts are never touched — a release is skipped if a post folder with its slug already exists.
+`.github/workflows/sync-releases.yml` runs every 6 hours (and on manual dispatch): it checks GitHub releases of SlothClash, ClashFest, and SwissKnife-for-MS-Graph via `scripts/sync-releases.ts`, creates a post for each new release (refreshing star/fork counts along the way), commits, and triggers the Pages deploy. Without a new release nothing is committed. Manually written posts are never touched — a release is skipped if a post folder with its slug already exists.
 
 ## Production build
 
@@ -58,12 +58,14 @@ pnpm preview
 
 Push to `main` on `Nemu-x/nemux-pages`. GitHub Pages must use **GitHub Actions** as the source (Settings → Pages → Build and deployment → Source: GitHub Actions).
 
+The custom domain `nemux.dev` is set in the same place; its DNS lives in Cloudflare.
+
 ## Configuration
 
 - Site identity, nav, skills: `src/config.ts`
 - Purple accent theme: `src/styles/nemux-theme.css`
-- GitHub Pages base path: `SITE.base` in config + `astro.config.ts`
+- Site address: `SITE.website` and `SITE.base` in `src/config.ts`
 
 ## Projects
 
-Edit `src/content/projects/<name>/index.mdx` to update project cards on the Projects page.
+Edit `src/content/projects/<name>/index.mdx` to update a project card and its page. The folder name in lowercase is the project id: posts tagged with it and `release` show up as that project's releases.

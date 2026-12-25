@@ -19,9 +19,9 @@ const TELEGRAM_URL = 'https://t.me/nemux_dev'
 export const SITE: Site = {
   title: 'Nemux',
   description: 'Open-source apps by Nemu-x: SlothClash, ClashFest and SwissKnife for MS Graph. Downloads, releases and dev notes.',
-  website: 'https://nemu-x.github.io/nemux-pages/',
+  website: 'https://nemux.dev',
   lang: 'en',
-  base: '/nemux-pages',
+  base: '/',
   author: 'Nemu-x',
   ogImage: '/og/default.png',
   transition: false,
