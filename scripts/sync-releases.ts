@@ -4,26 +4,31 @@
  * - Fetches releases for each tracked repo and creates a post under
  *   src/content/posts/<slug>-<version>/index.md for releases published
  *   after CUTOFF that don't have a post yet (drafts/prereleases skipped).
- * - Updates star/fork counts in src/content/projects/<name>/index.mdx.
+ * - Updates star/fork counts in src/content/projects/<name>/index.mdx, but only
+ *   when there is a new post: the site refreshes the numbers in the browser, so
+ *   a changed star count alone is not worth a commit and a deploy.
  *
  * Auth is optional: set GITHUB_TOKEN to raise the API rate limit.
  * Run: pnpm tsx scripts/sync-releases.ts
  */
 import fs from 'node:fs'
 import path from 'node:path'
+import { extractDescription, releaseTitle } from './release-text'
 
 interface TrackedRepo {
   repo: string
+  name: string
   postSlug: string
   tag: string
   projectDir: string
 }
 
 const REPOS: TrackedRepo[] = [
-  { repo: 'Nemu-x/SlothClash', postSlug: 'slothclash', tag: 'slothclash', projectDir: 'SlothClash' },
-  { repo: 'Nemu-x/ClashFest', postSlug: 'clashfest', tag: 'clashfest', projectDir: 'ClashFest' },
+  { repo: 'Nemu-x/SlothClash', name: 'SlothClash', postSlug: 'slothclash', tag: 'slothclash', projectDir: 'SlothClash' },
+  { repo: 'Nemu-x/ClashFest', name: 'ClashFest', postSlug: 'clashfest', tag: 'clashfest', projectDir: 'ClashFest' },
   {
     repo: 'Nemu-x/SwissKnife-for-MS-Graph',
+    name: 'SwissKnife for MS Graph',
     postSlug: 'swissknife',
     tag: 'swissknife',
     projectDir: 'SwissKnife',
@@ -49,7 +54,7 @@ interface Release {
 
 async function api<T>(endpoint: string): Promise<T> {
   const headers: Record<string, string> = {
-    Accept: 'application/vnd.github+json',
+    'Accept': 'application/vnd.github+json',
     'X-GitHub-Api-Version': '2022-11-28',
   }
   if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`
@@ -73,23 +78,8 @@ function cleanBody(body: string): string {
     .trim()
 }
 
-/** First meaningful text line of the release notes, de-markdowned, for the description. */
-function extractDescription(body: string, fallback: string): string {
-  for (const raw of body.split('\n')) {
-    const line = raw.trim()
-    if (!line || line.startsWith('#') || line.startsWith('!') || line.startsWith('|')) continue
-    const text = line
-      .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
-      .replace(/[*_`>]/g, '')
-      .trim()
-    if (text.length < 10) continue
-    return text.length > 160 ? `${text.slice(0, 157)}...` : text
-  }
-  return fallback
-}
-
 function buildPost(entry: TrackedRepo, release: Release): string {
-  const name = (release.name ?? '').trim() || `${entry.projectDir} ${release.tag_name}`
+  const name = releaseTitle(release.name, release.tag_name, entry.name)
   const body = cleanBody(release.body ?? '')
   const description = extractDescription(body, `${name} is out — release notes inside.`)
   const pubDate = release.published_at.slice(0, 10)
@@ -139,13 +129,12 @@ async function syncProjectStats(entry: TrackedRepo): Promise<void> {
 const createdAll: string[] = []
 for (const entry of REPOS) {
   createdAll.push(...(await syncPosts(entry)))
-  await syncProjectStats(entry)
 }
 
 if (createdAll.length) {
+  for (const entry of REPOS) await syncProjectStats(entry)
   console.log(`Created ${createdAll.length} post(s):`)
   for (const dir of createdAll) console.log(`  ${dir}`)
 } else {
   console.log('No new releases.')
 }
-console.log('Project stats refreshed.')

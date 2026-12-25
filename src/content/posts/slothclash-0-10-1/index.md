@@ -1,6 +1,6 @@
 ---
 title: "🦥 SlothClash v0.10.1"
-description: "ℹ️ You may be asked once to reinstall the helper service after this update: the core changed. On Windows the installer handles it; on macOS and Linux click t..."
+description: "XHTTP: share links with data in headers work"
 pubDate: 2026-11-14
 author: 'Nemu-x'
 tags: ['slothclash', 'release']

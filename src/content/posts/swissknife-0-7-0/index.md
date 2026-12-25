@@ -1,12 +1,12 @@
 ---
-title: "v0.7.0"
-description: "The Offboard playbook now covers the full checklist, not just the basics. New optional steps, each reported individually:"
+title: "SwissKnife for MS Graph v0.7.0"
+description: "The Offboard playbook now covers the full checklist, not just the basics."
 pubDate: 2026-07-15
 author: 'Nemu-x'
 tags: ['swissknife', 'release']
 ---
 
-[v0.7.0](https://github.com/Nemu-x/SwissKnife-for-MS-Graph/releases/tag/v0.7.0) is out.
+[SwissKnife for MS Graph v0.7.0](https://github.com/Nemu-x/SwissKnife-for-MS-Graph/releases/tag/v0.7.0) is out.
 
 ## ✨ Highlights
 

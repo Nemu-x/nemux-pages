@@ -1,6 +1,6 @@
 ---
 title: "🦥 ClashFest 0.9.0"
-description: "- Home-screen speed widget — live up/down speed at a glance, resizable (#101)."
+description: "Home-screen speed widget — live up/down speed at a glance, resizable (#101)."
 pubDate: 2026-07-03
 author: 'Nemu-x'
 tags: ['clashfest', 'release']

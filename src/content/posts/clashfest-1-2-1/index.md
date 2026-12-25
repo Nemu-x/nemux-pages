@@ -1,6 +1,6 @@
 ---
 title: "🦥 ClashFest v1.2.1"
-description: "1.2.0 rewrote every REALITY node to offer the X25519MLKEM768 key share (for Xray-core 26.9.8+ servers). Many servers still run an older Xray that silently dr..."
+description: "1.2.0 rewrote every REALITY node to offer the X25519MLKEM768 key share (for Xray-core 26.9.8+ servers)."
 pubDate: 2026-10-02
 author: 'Nemu-x'
 tags: ['clashfest', 'release']

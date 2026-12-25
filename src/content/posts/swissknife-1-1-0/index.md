@@ -1,6 +1,6 @@
 ---
 title: "🗡️ SwissKnife for MS Graph v1.1.0"
-description: "The first release after the task-first rewrite. Exchange Web Services starts"
+description: "The first release after the task-first rewrite. Exchange Web Services starts being disabled on 1 October 2026 and the Reporting Web Service behind…"
 pubDate: 2026-10-01
 author: 'Nemu-x'
 tags: ['swissknife', 'release']

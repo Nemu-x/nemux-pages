@@ -1,6 +1,6 @@
 ---
 title: "🦥 SlothClash v0.9.4"
-description: "ℹ️ You may be asked once to reinstall the helper service after this update. The privileged service only spawns cores whose hash it has pinned, and the core c..."
+description: "Linux: the helper service and TUN mode now actually work"
 pubDate: 2026-10-01
 author: 'Nemu-x'
 tags: ['slothclash', 'release']

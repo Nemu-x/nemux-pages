@@ -1,6 +1,6 @@
 ---
 title: "🦥 ClashFest v1.1.0"
-description: "Tap the latency value next to any node in the picker and only that node is tested — no more re-testing a 200-node group to check one server. The capsule show..."
+description: "Tap the latency value next to any node in the picker and only that node is tested — no more re-testing a 200-node group to check one server."
 pubDate: 2026-09-14
 author: 'Nemu-x'
 tags: ['clashfest', 'release']

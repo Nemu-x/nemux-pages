@@ -1,6 +1,6 @@
 ---
 title: "🗡️ SwissKnife for MS Graph v2.0.0"
-description: "2.0 turns SwissKnife from a Graph client with good forms into an administration"
+description: "2.0 turns SwissKnife from a Graph client with good forms into an administration runtime."
 pubDate: 2026-10-11
 author: 'Nemu-x'
 tags: ['swissknife', 'release']

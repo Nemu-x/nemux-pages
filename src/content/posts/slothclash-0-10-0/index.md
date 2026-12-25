@@ -1,6 +1,6 @@
 ---
 title: "🦥 SlothClash v0.10.0"
-description: "ℹ️ You will be asked once to reinstall the helper service after this update. This release needs helper service 2.6.0, and the core changed; on Windows the in..."
+description: "Desync (experimental): YouTube, Discord and your sites without a VPN"
 pubDate: 2026-10-31
 author: 'Nemu-x'
 tags: ['slothclash', 'release']

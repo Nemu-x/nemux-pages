@@ -1,6 +1,6 @@
 ---
 title: "🦥 SlothClash v0.9.2"
-description: "ℹ️ You may be asked once to reinstall the helper service after this update. The privileged service only spawns cores whose hash it has pinned, and the core c..."
+description: "JavaScript config override — the escape hatch the other editors can't cover"
 pubDate: 2026-09-03
 author: 'Nemu-x'
 tags: ['slothclash', 'release']

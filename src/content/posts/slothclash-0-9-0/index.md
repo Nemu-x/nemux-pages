@@ -1,6 +1,6 @@
 ---
 title: "🦥 SlothClash v0.9.0"
-description: "⚠️ After updating you'll be asked once to reinstall the helper service (this release needs helper service 2.5.0, which powers the new Corporate VPN and the l..."
+description: "Corporate VPN (OpenConnect) alongside your tunnel — new"
 pubDate: 2026-08-08
 author: 'Nemu-x'
 tags: ['slothclash', 'release']

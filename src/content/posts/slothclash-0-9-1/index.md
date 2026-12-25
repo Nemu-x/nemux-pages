@@ -1,6 +1,6 @@
 ---
 title: "🦥 SlothClash v0.9.1"
-description: "🐛 Auto-connect on startup could hang on \"connecting\" — fixed"
+description: "Auto-connect on startup could hang on \"connecting\" — fixed"
 pubDate: 2026-08-08
 author: 'Nemu-x'
 tags: ['slothclash', 'release']

@@ -1,6 +1,6 @@
 ---
 title: "🦥 SlothClash v0.11.0"
-description: "ℹ️ You may be asked once to reinstall the helper service after this update: the core changed. On Windows the installer handles it; on macOS and Linux click t..."
+description: "Xray finalmask on VLESS and Trojan"
 pubDate: 2026-11-19
 author: 'Nemu-x'
 tags: ['slothclash', 'release']

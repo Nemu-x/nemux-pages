@@ -1,6 +1,6 @@
 ---
 title: "🦥 ClashFest v1.2.2"
-description: "Operators can now name the proxy group whose current node the Home Node row, the VPN notification and the profile card show: X-Brand-PrimaryProxyGroup: <grou..."
+description: "Operators can now name the proxy group whose current node the Home Node row, the VPN notification and the profile card show: X-Brand-PrimaryProxyGroup: <group…"
 pubDate: 2026-10-06
 author: 'Nemu-x'
 tags: ['clashfest', 'release']

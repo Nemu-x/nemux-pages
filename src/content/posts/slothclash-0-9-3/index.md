@@ -1,6 +1,6 @@
 ---
 title: "🦥 SlothClash v0.9.3"
-description: "ℹ️ You may be asked once to reinstall the helper service after this update. The privileged service only spawns cores whose hash it has pinned, and the core c..."
+description: "The tray icon now shows what is actually running"
 pubDate: 2026-09-20
 author: 'Nemu-x'
 tags: ['slothclash', 'release']

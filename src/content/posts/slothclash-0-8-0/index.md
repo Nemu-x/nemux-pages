@@ -1,6 +1,6 @@
 ---
 title: "🦥 SlothClash 0.8.0"
-description: "⚠️ After updating you will be asked once to reinstall the helper service. This release moves the service binary out of a temporary folder into an admin-only ..."
+description: "The helper service no longer runs from a temporary folder. The privileged service — which runs as SYSTEM on Windows and root on macOS/Linux — was registered…"
 pubDate: 2026-07-19
 author: 'Nemu-x'
 tags: ['slothclash', 'release']

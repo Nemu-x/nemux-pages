@@ -1,6 +1,6 @@
 ---
 title: "🦥 ClashFest v1.2.0"
-description: "The in-app QR scanner no longer uses ML Kit. It is now a small camera view with the ZXing decoder that was already in the app for Companion pairing, so it wo..."
+description: "The in-app QR scanner no longer uses ML Kit. It is now a small camera view with the ZXing decoder that was already in the app for Companion pairing, so it…"
 pubDate: 2026-10-02
 author: 'Nemu-x'
 tags: ['clashfest', 'release']

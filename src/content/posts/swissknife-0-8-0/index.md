@@ -1,6 +1,6 @@
 ---
 title: "🗡️ SwissKnife for MS Graph v0.8.0"
-description: "- Offboarding backup now uses Graph server-side copy: files are copied"
+description: "Offboarding backup now uses Graph server-side copy: files are copied entirely inside Microsoft's cloud — bytes no longer transit your machine, folders are…"
 pubDate: 2026-07-24
 author: 'Nemu-x'
 tags: ['swissknife', 'release']

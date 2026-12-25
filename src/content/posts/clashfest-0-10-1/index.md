@@ -1,6 +1,6 @@
 ---
 title: "🦥 ClashFest v0.10.1"
-description: "This release makes subscription updates more reliable, improves node and proxy-group handling, introduces a secure local proxy panel, and updates the mihomo ..."
+description: "This release makes subscription updates more reliable, improves node and proxy-group handling, introduces a secure local proxy panel, and updates the mihomo…"
 pubDate: 2026-07-19
 author: 'Nemu-x'
 tags: ['clashfest', 'release']

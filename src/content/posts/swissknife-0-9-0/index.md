@@ -1,6 +1,6 @@
 ---
 title: "🗡️ SwissKnife for MS Graph v0.9.0"
-description: "The biggest release yet: operations became observable, cancellable, bilingual"
+description: "The biggest release yet: operations became observable, cancellable, bilingual and restart-proof — and the app learned to talk to your team."
 pubDate: 2026-07-25
 author: 'Nemu-x'
 tags: ['swissknife', 'release']

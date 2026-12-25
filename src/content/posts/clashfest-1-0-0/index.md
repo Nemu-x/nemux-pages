@@ -1,6 +1,6 @@
 ---
 title: "🦥 ClashFest v1.0.0"
-description: "A profile can now carry a JavaScript function that rewrites its configuration before the engine loads it — change DNS, rules, proxy groups, anything, without..."
+description: "A profile can now carry a JavaScript function that rewrites its configuration before the engine loads it — change DNS, rules, proxy groups, anything, without…"
 pubDate: 2026-08-19
 author: 'Nemu-x'
 tags: ['clashfest', 'release']

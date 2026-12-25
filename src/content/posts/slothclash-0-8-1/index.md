@@ -1,6 +1,6 @@
 ---
 title: "🦥 SlothClash v0.8.1"
-description: "⚠️ After updating you'll be asked once to reinstall the helper service (requires helper service 2.4.2+, which powers the TUN recovery below). Click the banne..."
+description: "TUN \"Access was denied creating the TUN adapter\" — fixed for good A force-killed core (an in-app update, a crash, Task-Manager) never deleted its wintun…"
 pubDate: 2026-07-29
 author: 'Nemu-x'
 tags: ['slothclash', 'release']

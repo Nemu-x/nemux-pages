@@ -1,6 +1,6 @@
 ---
 title: "🗡️ SwissKnife for MS Graph v1.0.0"
-description: "The release where the app stops being a Graph browser and starts being a tool"
+description: "The release where the app stops being a Graph browser and starts being a tool for the tickets you actually get."
 pubDate: 2026-07-28
 author: 'Nemu-x'
 tags: ['swissknife', 'release']

@@ -1,6 +1,6 @@
 ---
 title: "🦥 SlothClash v1.0.0"
-description: "🔏 The Windows installer is now signed"
+description: "The Windows installer is now signed"
 pubDate: 2026-12-18
 author: 'Nemu-x'
 tags: ['slothclash', 'release']
