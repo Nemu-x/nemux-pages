@@ -1,5 +1,6 @@
 import { SITE } from '~/config'
 import { getAllPosts } from '../lib/data'
+import { absoluteUrl, withBase } from '../lib/utils'
 import type { CollectionEntry } from 'astro:content'
 import sanitizeHtml from 'sanitize-html'
 import { createMarkdownProcessor } from '@astrojs/markdown-remark'
@@ -18,13 +19,16 @@ interface RSSConfig {
 
 // 站点配置
 const config: RSSConfig = {
-  siteUrl: SITE.website,
+  siteUrl: absoluteUrl('/'),
   title: SITE.title,
   description: SITE.description,
   author: SITE.author,
   lang: SITE.lang,
   posts: await getAllPosts(),
 }
+
+/** Posts are served from directories, so link with the trailing slash to avoid a redirect. */
+const postUrl = (id: string) => absoluteUrl(`/posts/${id}/`)
 
 // XML转义函数
 export function escapeXml(text: string): string {
@@ -190,7 +194,8 @@ async function processPostsForFeed() {
         // 添加封面图
         const coverImage = await addCoverImage(post, siteUrl)
 
-        const htmlContent = coverImage + '\n' + processedContent
+        // "]]>" would end the CDATA section early
+        const htmlContent = (coverImage + '\n' + processedContent).replaceAll(']]>', ']]&gt;')
 
         return { ...post, htmlContent }
       } catch (error) {
@@ -205,37 +210,32 @@ async function processPostsForFeed() {
 
 export async function generateRSS20(): Promise<string> {
   const { title, description, siteUrl, author, lang } = config
-  const lastBuildDate = new Date().toISOString()
+  const lastBuildDate = new Date().toUTCString()
 
   const processedPosts = await processPostsForFeed()
 
   return `<?xml version="1.0" encoding="UTF-8"?>
-<?xml-stylesheet type="text/xsl" href="/rss/rss-styles.xsl"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<?xml-stylesheet type="text/xsl" href="${withBase('/rss/rss-styles.xsl')}"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
     <title>${escapeXml(title)}</title>
     <description>${escapeXml(description)}</description>
     <link>${siteUrl}</link>
     <language>${lang}</language>
-    <managingEditor>${escapeXml(author)}</managingEditor>
-    <webMaster>${escapeXml(author)}</webMaster>
-    <author>${escapeXml(author)}</author>
-    <pubDate>${lastBuildDate}</pubDate>
     <lastBuildDate>${lastBuildDate}</lastBuildDate>
     <generator>Astro Litos Theme</generator>
-    <atom:link href="${siteUrl}/rss.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="${absoluteUrl('/rss.xml')}" rel="self" type="application/rss+xml" />
     ${processedPosts
       .map(
         (post) => `
     <item>
       <title>${escapeXml(post.data.title)}</title>
-      <link>${siteUrl}/posts/${post.id}</link>
-      <guid>${siteUrl}/posts/${post.id}</guid>
-      <updated>${(post.data.updatedDate || post.data.pubDate).toISOString()}</updated>
-      <pubDate>${post.data.pubDate.toISOString()}</pubDate>
+      <link>${postUrl(post.id)}</link>
+      <guid>${postUrl(post.id)}</guid>
+      <pubDate>${post.data.pubDate.toUTCString()}</pubDate>
       <description><![CDATA[${post.data.description || ''}]]></description>
       <content:encoded><![CDATA[${post.htmlContent}]]></content:encoded>
-      <author>${escapeXml(post.data.author || author)}</author>
+      <dc:creator>${escapeXml(post.data.author || author)}</dc:creator>
       ${post.data.tags ? post.data.tags.map((tag) => `<category>${escapeXml(tag)}</category>`).join('') : ''}
     </item>`
       )
@@ -251,15 +251,14 @@ export async function generateAtom10(): Promise<string> {
   const processedPosts = await processPostsForFeed()
 
   return `<?xml version="1.0" encoding="UTF-8"?>
-<?xml-stylesheet type="text/xsl" href="/rss/atom-styles.xsl"?>
-<feed xmlns="http://www.w3.org/2005/Atom">
+<?xml-stylesheet type="text/xsl" href="${withBase('/rss/atom-styles.xsl')}"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="${lang}">
   <title>${escapeXml(title)}</title>
   <subtitle>${escapeXml(description)}</subtitle>
-  <link href="${siteUrl}/atom.xml" rel="self" type="application/atom+xml"/>
+  <link href="${absoluteUrl('/atom.xml')}" rel="self" type="application/atom+xml"/>
   <link href="${siteUrl}" rel="alternate" type="text/html"/>
   <updated>${lastBuildDate}</updated>
-  <language>${lang}</language>
-  <id>${siteUrl}/</id>
+  <id>${siteUrl}</id>
   <author>
     <name>${escapeXml(author)}</name>
     <uri>${siteUrl}</uri>
@@ -271,8 +270,8 @@ export async function generateAtom10(): Promise<string> {
       (post) => `
   <entry>
     <title>${escapeXml(post.data.title)}</title>
-    <link href="${siteUrl}/posts/${post.id}" rel="alternate" type="text/html"/>
-    <id>${siteUrl}/posts/${post.id}</id>
+    <link href="${postUrl(post.id)}" rel="alternate" type="text/html"/>
+    <id>${postUrl(post.id)}</id>
     <updated>${(post.data.updatedDate || post.data.pubDate).toISOString()}</updated>
     <published>${post.data.pubDate.toISOString()}</published>
     <author>

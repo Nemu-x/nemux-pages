@@ -161,10 +161,10 @@ export default function GithubContributions({ username, tooltipEnabled }: Props)
                       count === 0
                         ? 'bg-zinc-200/70 dark:bg-zinc-900'
                         : count < 5
-                          ? 'bg-zinc-400/70 dark:bg-zinc-700'
+                          ? 'bg-violet-300 dark:bg-violet-900'
                           : count < 10
-                            ? 'bg-zinc-500'
-                            : 'bg-zinc-900 dark:bg-zinc-50'
+                            ? 'bg-violet-400 dark:bg-violet-700'
+                            : 'bg-violet-600 dark:bg-violet-400'
                     )}
                   />
                 </Tooltip>

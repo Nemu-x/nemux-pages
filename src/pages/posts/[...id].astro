@@ -6,7 +6,7 @@ import CoverTop from '~/components/posts/layouts/CoverTop.astro'
 import PostNavigation from '~/components/posts/base/PostNavigation.astro'
 import PostFeatures from '~/components/posts/toc/PostFeatures.astro'
 import TocMobile from '~/components/posts/toc/TocMobile.astro'
-import { POSTS_CONFIG, SITE } from '~/config'
+import { POSTS_CONFIG } from '~/config'
 import { render } from 'astro:content'
 import { getAllPosts } from '~/lib/data'
 import SectionDivider from '~/components/base/SectionDivider.astro'
@@ -48,7 +48,7 @@ const PostLayout = layoutMap[layoutKey]
 <Layout
   title={frontmatter.title}
   description={frontmatter.description || frontmatter.title}
-  image={frontmatter.ogImage?.src ? `${SITE.website}${frontmatter.ogImage.src}` : SITE.ogImage}
+  image={`/og/${post.id}.png`}
 >
   <div class="relative flex flex-col justify-between h-fit z-[1]">
     <TocMobile {post} {posts} headings={filterHeadings} />

@@ -5,7 +5,8 @@ export function postsSort(posts: CollectionEntry<'posts'>[]) {
   return posts.slice().sort((a, b) => {
     const dateA = a.data.updatedDate ?? a.data.pubDate
     const dateB = b.data.updatedDate ?? b.data.pubDate
-    return new Date(dateB).getTime() - new Date(dateA).getTime()
+    // Same-day releases: higher version first (ids look like "slothclash-0-10-1").
+    return dateB.getTime() - dateA.getTime() || b.id.localeCompare(a.id, 'en', { numeric: true })
   })
 }
 
@@ -44,5 +45,16 @@ export async function getAllTags(): Promise<Record<string, number>> {
 // 获取project
 export async function getAllProjects(): Promise<CollectionEntry<'projects'>[]> {
   const allProjects = await getCollection('projects')
-  return allProjects.filter((project) => !project.data.draft)
+  return allProjects.filter((project) => !project.data.draft).sort((a, b) => a.data.order - b.data.order)
+}
+
+/** Release posts of a project, newest first. Project ids double as post tags. */
+export async function getProjectReleases(projectId: string): Promise<CollectionEntry<'posts'>[]> {
+  const posts = await getAllPosts()
+  return posts.filter((post) => post.data.tags?.includes(projectId) && post.data.tags.includes('release'))
+}
+
+/** "slothclash-1-0-0" -> "1.0.0" */
+export function releaseVersion(post: CollectionEntry<'posts'>, projectId: string): string {
+  return post.id.slice(projectId.length + 1).replaceAll('-', '.')
 }

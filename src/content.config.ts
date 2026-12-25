@@ -41,12 +41,13 @@ const projects = defineCollection({
   schema: ({ image }) =>
     z.object({
       name: z.string(),
+      tagline: z.string(),
       description: z.string(),
+      platforms: z.array(z.string()),
+      order: z.number(),
       githubUrl: z.string(),
       website: z.string(),
-      type: z.string(),
-      icon: image().optional(),
-      imageClass: z.string().optional(),
+      icon: image(),
       star: z.number(),
       fork: z.number(),
       draft: z.boolean().default(false),

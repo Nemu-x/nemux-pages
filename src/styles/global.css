@@ -28,6 +28,7 @@
   --color-tag-bg-hover: hsl(var(--tag-bg-hover));
   --color-tag-border: hsl(var(--tag-border));
   --color-tag-text: hsl(var(--tag-text));
+  --color-accent-link: hsl(var(--nemux-link));
   --color-scrollbar: hsl(var(--scrollbar));
   --color-scrollbar-bg: hsl(var(--scrollbar-bg));
 }

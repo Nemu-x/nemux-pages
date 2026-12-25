@@ -1,0 +1,35 @@
+---
+interface Props {
+  /** GitHub URL of the repository */
+  githubUrl: string
+  stars: number
+}
+
+const { githubUrl, stars } = Astro.props
+const repo = new URL(githubUrl).pathname.slice(1)
+---
+
+<a
+  href={githubUrl}
+  target="_blank"
+  rel="noopener noreferrer"
+  class="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
+>
+  <span class="icon-[mdi--github] size-4" aria-hidden="true"></span>
+  <span class="tabular-nums" data-repo-stars={repo}>{stars}</span>
+  <span class="sr-only">stars on GitHub</span>
+  <span class="icon-[mdi--star] size-3.5" aria-hidden="true"></span>
+</a>
+
+<script>
+  import { getGithubRepoStats } from '~/lib/github'
+
+  // The number in the HTML is from build time; refresh it in the browser.
+  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll<HTMLElement>('[data-repo-stars]').forEach(async (el) => {
+      const [owner, name] = el.dataset.repoStars!.split('/')
+      const stats = await getGithubRepoStats(owner, name)
+      if (stats) el.textContent = String(stats.stars)
+    })
+  })
+</script>

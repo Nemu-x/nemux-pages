@@ -1,0 +1,62 @@
+---
+import type { InferGetStaticPropsType } from 'astro'
+import { Image } from 'astro:assets'
+import Layout from '~/layouts/Layout.astro'
+import SectionDivider from '~/components/base/SectionDivider.astro'
+import RepoStars from '~/components/projects/RepoStars.astro'
+import ReleaseRow from '~/components/projects/ReleaseRow.astro'
+import { getAllProjects, getProjectReleases, releaseVersion } from '~/lib/data'
+import { formatDate, withBase } from '~/lib/utils'
+
+export async function getStaticPaths() {
+  const projects = await getAllProjects()
+  return projects.map((project) => ({ params: { id: project.id }, props: { project } }))
+}
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>
+
+const { project } = Astro.props
+const { name, tagline, description, platforms, icon, website, githubUrl, star } = project.data
+const releases = await getProjectReleases(project.id)
+const [latest] = releases
+---
+
+<Layout title={name} description={`${tagline}. ${description}`} image={`/og/projects/${project.id}.png`}>
+  <div class="relative z-[1]">
+    <div class="px-6 sm:px-8 py-8 pb-10">
+      <a href={withBase('/projects')} class="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
+        <span class="icon-[mdi--chevron-left] size-4" aria-hidden="true"></span>All projects
+      </a>
+      <div class="mt-6 flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-7">
+        <Image src={icon} alt="" width={112} height={112} densities={[1, 2]} class="size-24 sm:size-28 rounded-3xl" loading="eager" />
+        <div>
+          <h1 class="text-4xl sm:text-5xl tracking-tight">{name}</h1>
+          <p class="mt-2 text-lg text-muted-foreground">{tagline}</p>
+        </div>
+      </div>
+      <p class="mt-6 text-pretty text-muted-foreground">{description}</p>
+      <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+        <a href={website} target="_blank" rel="noopener noreferrer" class="accent-button">
+          <span class="icon-[mdi--download] size-4" aria-hidden="true"></span>
+          Download{latest && ` v${releaseVersion(latest, project.id)}`}
+        </a>
+        <RepoStars {githubUrl} stars={star} />
+        <span class="text-sm text-muted-foreground">{platforms.join(' · ')}</span>
+      </div>
+    </div>
+    {
+      releases.length > 0 && (
+        <>
+          <SectionDivider />
+          <div class="px-6 sm:px-8 py-8 pb-10">
+            <h2 class="text-2xl sm:text-3xl tracking-tight">Releases</h2>
+            <p class="mb-4 mt-1 text-muted-foreground">Last updated {formatDate(latest.data.pubDate)}</p>
+            {releases.map((post) => (
+              <ReleaseRow {post} />
+            ))}
+          </div>
+        </>
+      )
+    }
+  </div>
+</Layout>

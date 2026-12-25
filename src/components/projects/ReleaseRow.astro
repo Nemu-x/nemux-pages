@@ -1,0 +1,26 @@
+---
+import type { CollectionEntry } from 'astro:content'
+import type { ImageMetadata } from 'astro'
+import { Image } from 'astro:assets'
+import { formatDate, withBase } from '~/lib/utils'
+
+interface Props {
+  post: CollectionEntry<'posts'>
+  icon?: ImageMetadata
+}
+
+const { post, icon } = Astro.props
+// The project icon already sits next to the title, so skip a leading emoji.
+const title = post.data.title.replace(/^[^\p{L}\p{N}]+/u, '')
+---
+
+<a href={withBase(`/posts/${post.id}`)} class="group flex items-start gap-4 border-b border-border/60 py-4 last:border-none">
+  {icon && <Image src={icon} alt="" width={36} height={36} densities={[1, 2]} class="mt-0.5 size-9 shrink-0 rounded-lg" />}
+  <span class="min-w-0 grow">
+    <span class="flex flex-wrap items-baseline justify-between gap-x-4">
+      <span class="font-semibold transition-colors group-hover:text-accent-link">{title}</span>
+      <time datetime={post.data.pubDate.toISOString()} class="text-xs text-muted-foreground">{formatDate(post.data.pubDate, 'short')}</time>
+    </span>
+    <span class="mt-0.5 line-clamp-2 text-sm text-muted-foreground">{post.data.description}</span>
+  </span>
+</a>

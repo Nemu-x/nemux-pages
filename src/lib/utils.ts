@@ -1,4 +1,3 @@
-import type { CollectionEntry } from 'astro:content'
 import { clsx, type ClassValue } from 'clsx'
 import { twMerge } from 'tailwind-merge'
 
@@ -22,13 +21,9 @@ export function withBase(path: string): string {
   return `${normalizedBase}${path.startsWith('/') ? path : `/${path}`}`
 }
 
-// 文章按时间排序
-export function postsSort(posts: CollectionEntry<'posts'>[]) {
-  return posts.slice().sort((a, b) => {
-    const dateA = a.data.updatedDate ?? a.data.pubDate
-    const dateB = b.data.updatedDate ?? b.data.pubDate
-    return new Date(dateB).getTime() - new Date(dateA).getTime()
-  })
+/** Absolute URL of an internal path, including the base. */
+export function absoluteUrl(path: string): string {
+  return new URL(withBase(path), import.meta.env.SITE).href
 }
 
 // 日期格式化类型

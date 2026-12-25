@@ -1,0 +1,49 @@
+---
+import type { CollectionEntry } from 'astro:content'
+import { Image } from 'astro:assets'
+import { getProjectReleases, releaseVersion } from '~/lib/data'
+import { formatDate, withBase } from '~/lib/utils'
+import RepoStars from './RepoStars.astro'
+
+interface Props {
+  project: CollectionEntry<'projects'>
+}
+
+const { project } = Astro.props
+const { name, tagline, description, platforms, icon, website, githubUrl, star } = project.data
+const [latest] = await getProjectReleases(project.id)
+const detailsUrl = withBase(`/projects/${project.id}`)
+---
+
+<article class="group px-6 sm:px-8 py-7 transition-colors duration-300 hover:bg-muted/30">
+  <div class="flex items-start gap-4 sm:gap-6">
+    <a href={detailsUrl} class="shrink-0" tabindex="-1" aria-hidden="true">
+      <Image src={icon} alt="" width={80} height={80} densities={[1, 2]} class="size-14 sm:size-20 rounded-2xl" loading="eager" />
+    </a>
+    <div class="min-w-0 grow">
+      <div class="flex flex-wrap items-baseline gap-x-3">
+        <h3 class="text-xl sm:text-2xl tracking-tight">
+          <a href={detailsUrl} class="hover:text-accent-link transition-colors">{name}</a>
+        </h3>
+        {
+          latest && (
+            <a href={withBase(`/posts/${latest.id}`)} class="text-sm text-accent-link hover:underline">
+              v{releaseVersion(latest, project.id)}
+              <span class="text-muted-foreground">· {formatDate(latest.data.pubDate, 'short')}</span>
+            </a>
+          )
+        }
+      </div>
+      <p class="mt-1 text-foreground/90">{tagline}</p>
+      <p class="mt-1 text-sm text-muted-foreground text-pretty">{description}</p>
+      <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
+        <a href={website} target="_blank" rel="noopener noreferrer" class="accent-button">
+          <span class="icon-[mdi--download] size-4" aria-hidden="true"></span>
+          Download<span class="sr-only"> {name}</span>
+        </a>
+        <RepoStars {githubUrl} stars={star} />
+        <span class="text-sm text-muted-foreground">{platforms.join(' · ')}</span>
+      </div>
+    </div>
+  </div>
+</article>

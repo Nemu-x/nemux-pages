@@ -3,7 +3,6 @@ import type {
   CommentConfig,
   GithubConfig,
   Link,
-  PhotosConfig,
   PostConfig,
   ProjectConfig,
   Site,
@@ -18,20 +17,20 @@ const SIGNAL_URL =
 const TELEGRAM_URL = 'https://t.me/nemux_dev'
 
 export const SITE: Site = {
-  title: 'Nemu-x Devlog',
-  description: 'Dev notes and release announcements from Nemu-x — clients, tools, and whatever ships next.',
+  title: 'Nemux',
+  description: 'Open-source apps by Nemu-x: SlothClash, ClashFest and SwissKnife for MS Graph. Downloads, releases and dev notes.',
   website: 'https://nemu-x.github.io/nemux-pages/',
   lang: 'en',
   base: '/nemux-pages',
   author: 'Nemu-x',
-  ogImage: '/og-image.webp',
+  ogImage: '/og/default.png',
   transition: false,
   themeAnimation: true,
 }
 
 export const HEADER_LINKS: Link[] = [
-  { name: 'Posts', url: '/posts' },
   { name: 'Projects', url: '/projects' },
+  { name: 'Posts', url: '/posts' },
   { name: 'GitHub', url: 'https://github.com/Nemu-x' },
 ]
 
@@ -40,6 +39,7 @@ export const FOOTER_LINKS: Link[] = [
   { name: 'Posts', url: '/posts' },
   { name: 'Projects', url: '/projects' },
   { name: 'Tags', url: '/tags' },
+  { name: 'RSS', url: '/rss.xml' },
   { name: 'Telegram', url: TELEGRAM_URL },
   { name: 'Signal', url: SIGNAL_URL },
 ]
@@ -98,7 +98,7 @@ export const POSTS_CONFIG: PostConfig = {
   introduce: 'Short updates on what ships.',
   author: 'Nemu-x',
   homePageConfig: {
-    size: 2,
+    size: 6,
     type: 'compact',
   },
   postPageConfig: {
@@ -150,13 +150,7 @@ export const TAGS_CONFIG: TagsConfig = {
 export const PROJECTS_CONFIG: ProjectConfig = {
   title: 'Projects',
   description: 'Open-source projects by Nemu-x',
-  introduce: 'Featured projects — more repos join the lineup over time.',
-}
-
-export const PHOTOS_CONFIG: PhotosConfig = {
-  title: 'Photos',
-  description: '',
-  introduce: '',
+  introduce: 'Free, open-source, and actively maintained.',
 }
 
 export const ANALYTICS_CONFIG: AnalyticsConfig = {

@@ -1,66 +1,60 @@
 ---
-import { SITE, SKILLSSHOWCASE_CONFIG, SOCIAL_LINKS } from '~/config.ts'
-import { GITHUB_CONFIG, POSTS_CONFIG } from '~/config.ts'
+import { GITHUB_CONFIG, POSTS_CONFIG, SITE, SKILLSSHOWCASE_CONFIG, SOCIAL_LINKS } from '~/config.ts'
 import Layout from '~/layouts/Layout.astro'
 import SectionDivider from '~/components/base/SectionDivider.astro'
 import GithubContributions from '~/components/base/GithubContributions.tsx'
 import SocialLink from '~/components/base/SocialLink.astro'
-import List from '~/components/posts/card/List.astro'
 import SkillsShowcase from '~/components/base/SkillsShowcase.astro'
-import { getNumPosts, getPinnedPosts } from '~/lib/data'
+import ProjectCard from '~/components/projects/ProjectCard.astro'
+import ReleaseRow from '~/components/projects/ReleaseRow.astro'
+import { getAllProjects, getNumPosts } from '~/lib/data'
+import { withBase } from '~/lib/utils'
 
 const { ENABLED, GITHUB_USERNAME, TOOLTIP_ENABLED } = GITHUB_CONFIG
-const { size, type } = POSTS_CONFIG.homePageConfig
 const { SKILLS_ENABLED, SKILLS_DATA } = SKILLSSHOWCASE_CONFIG
 
-let showPosts = []
-const pinnedPosts = await getPinnedPosts()
-const hasPinnedPosts = pinnedPosts.length > 0
-if (hasPinnedPosts) {
-  showPosts = pinnedPosts
-} else {
-  showPosts = await getNumPosts(size)
-}
+const projects = await getAllProjects()
+const latestPosts = await getNumPosts(POSTS_CONFIG.homePageConfig.size)
 ---
 
-<Layout title="Home" description={SITE.description}>
+<Layout title="Open-source apps by Nemu-x" description={SITE.description}>
   <div class="relative z-[1]">
-    <div class="py-8 pb-10 px-6 sm:px-8">
-      <h1 class="flex flex-col gap-2">
-        <span class="text-4xl sm:text-5xl tracking-tight">{SITE.title}</span>
-        <span class="text-muted-foreground font-light text-xl sm:text-2xl block tracking-wide text-balance">
-          Dev notes &amp; release announcements
-        </span>
-      </h1>
-      <div class="pro text-muted-foreground text-pretty">
-        <p>
-          A central place for updates from <strong>Nemu-x</strong> — right now that's
-          <a href="https://github.com/Nemu-x/SlothClash" target="_blank" rel="noopener noreferrer">SlothClash</a>
-          (desktop) and <a href="https://github.com/Nemu-x/ClashFest" target="_blank" rel="noopener noreferrer">ClashFest</a>
-          (Android). More tools and repos will show up here as they ship.
-        </p>
-        <p>
-          Short posts, no fluff. Full changelogs live on GitHub Releases — this blog is the short version.
-        </p>
-      </div>
-      <div class="mt-6 flex gap-6">
-        {
-          SOCIAL_LINKS.map((item) => {
-            return <SocialLink href={item.url} icon={item.icon} aria-label={`Link of ${item.name}`} count={item.count} label="followers" />
-          })
-        }
+    <div class="py-10 sm:py-14 px-6 sm:px-8">
+      <h1 class="text-5xl sm:text-6xl tracking-tight">{SITE.title}</h1>
+      <p class="mt-4 max-w-xl text-lg sm:text-xl text-muted-foreground text-pretty">
+        Open-source apps for private networking and IT admin work, built by Nemu-x.
+      </p>
+      <div class="mt-7 flex gap-6">
+        {SOCIAL_LINKS.map((item) => <SocialLink href={item.url} icon={item.icon} aria-label={item.name} />)}
       </div>
     </div>
+
+    <h2 class="sr-only">Projects</h2>
+    {
+      projects.map((project) => (
+        <>
+          <SectionDivider />
+          <ProjectCard {project} />
+        </>
+      ))
+    }
+
+    <SectionDivider />
+    <div class="py-8 pb-10 px-6 sm:px-8">
+      <div class="mb-3 flex items-baseline justify-between gap-4">
+        <h2 class="text-2xl sm:text-3xl tracking-tight">Latest</h2>
+        <a href={withBase('/posts')} class="text-sm text-accent-link hover:underline">All posts</a>
+      </div>
+      {latestPosts.map((post) => <ReleaseRow {post} icon={projects.find(({ id }) => post.data.tags?.includes(id))?.data.icon} />)}
+    </div>
+
     {
       ENABLED && (
         <>
           <SectionDivider />
-          <div class="py-8 pb-10 px-6 max-md:px-6">
-            <div class="px-2 max-md:px-0">
-              <h2 class="text-2xl sm:text-3xl">Spotlight</h2>
-              <p class="text-muted-foreground mb-6 mt-1">GitHub contributions in the past year:</p>
-            </div>
-            <GithubContributions username={GITHUB_USERNAME} tooltipEnabled={TOOLTIP_ENABLED} client:load transition:animate="none" />
+          <div class="py-8 px-6 sm:px-8">
+            <h2 class="mb-3 text-2xl sm:text-3xl tracking-tight">A year on GitHub</h2>
+            <GithubContributions username={GITHUB_USERNAME} tooltipEnabled={TOOLTIP_ENABLED} client:visible transition:animate="none" />
           </div>
         </>
       )
@@ -69,24 +63,12 @@ if (hasPinnedPosts) {
       SKILLS_ENABLED && SKILLS_DATA.length > 0 && (
         <>
           <SectionDivider />
-          <div class="py-8 pb-10 px-6 max-md:px-6">
-            <div class="px-2 max-md:px-0">
-              <h2 class="text-2xl sm:text-3xl tracking-tight">Skills</h2>
-              <p class="text-muted-foreground mb-6 mt-1">Tools and domains behind the projects:</p>
-            </div>
+          <div class="py-8 px-6 sm:px-8">
+            <h2 class="text-2xl sm:text-3xl tracking-tight">Built with</h2>
             <SkillsShowcase skillsData={SKILLS_DATA} />
           </div>
         </>
       )
     }
-    <SectionDivider />
-    <div class="py-8 pb-10 px-6 sm:px-8">
-      <h2 class="text-2xl sm:text-3xl tracking-tight">Posts</h2>
-      <p class="text-muted-foreground mb-6 mt-1">
-        {hasPinnedPosts ? `Pinned` : 'Recent'}
-        {showPosts.length} posts, worth a look.
-      </p>
-      <List posts={showPosts} {type} coverLayout={POSTS_CONFIG.homePageConfig?.coverLayout} />
-    </div>
   </div>
 </Layout>
