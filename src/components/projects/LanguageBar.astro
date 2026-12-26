@@ -1,4 +1,5 @@
 ---
+import { getLocale, useTranslations } from '~/i18n'
 import { languageShares } from '~/lib/stats'
 
 interface Props {
@@ -7,6 +8,7 @@ interface Props {
 }
 
 const { languages, size = 'sm' } = Astro.props
+const { terms } = useTranslations(getLocale(Astro.url))
 const shares = languageShares(languages)
 const format = (percent: number) => (percent < 10 ? percent.toFixed(1) : Math.round(percent))
 ---
@@ -28,7 +30,7 @@ const format = (percent: number) => (percent < 10 ? percent.toFixed(1) : Math.ro
       shares.map(({ name, color, percent }) => (
         <li class="inline-flex items-center gap-1.5">
           <span class="size-2 rounded-full" style={`background:${color}`} aria-hidden="true" />
-          <span class="text-foreground/90">{name}</span>
+          <span class="text-foreground/90">{terms[name] ?? name}</span>
           <span class="tabular-nums">{format(percent)}%</span>
         </li>
       ))

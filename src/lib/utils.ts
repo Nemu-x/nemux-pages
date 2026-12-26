@@ -30,7 +30,7 @@ export function absoluteUrl(path: string): string {
 export type DateFormat = 'default' | 'dot' | 'short' | 'iso' | 'chinese'
 
 // 日期格式化函数
-export const formatDate = (date: Date, format: DateFormat = 'default'): string => {
+export const formatDate = (date: Date, format: DateFormat = 'default', lang = 'en-US'): string => {
   switch (format) {
     case 'dot':
       // 2020.03.03 格式
@@ -41,7 +41,7 @@ export const formatDate = (date: Date, format: DateFormat = 'default'): string =
 
     case 'short':
       // Mar 3, 2020 格式
-      return date.toLocaleDateString('en-US', {
+      return date.toLocaleDateString(lang, {
         year: 'numeric',
         month: 'short',
         day: 'numeric',

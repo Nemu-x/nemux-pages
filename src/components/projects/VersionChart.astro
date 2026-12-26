@@ -1,0 +1,138 @@
+---
+import { getLocale, LOCALE_INFO, useTranslations } from '~/i18n'
+import { compactNumber, type RepoStats } from '~/lib/stats'
+import { formatDate } from '~/lib/utils'
+
+interface Props {
+  /** Newest first */
+  releases: RepoStats['releases']
+}
+
+const locale = getLocale(Astro.url)
+const { lang } = LOCALE_INFO[locale]
+const t = useTranslations(locale).projects
+const bars = [...Astro.props.releases].reverse()
+const max = Math.max(...bars.map(({ downloads }) => downloads))
+const labeled = [bars.findIndex(({ downloads }) => downloads === max), bars.length - 1]
+const version = (tag: string) => tag.replace(/^v/i, '')
+const full = (value: number) => value.toLocaleString(lang)
+---
+
+{
+  bars.length > 2 && max > 0 && (
+    <figure class="mt-10">
+      <figcaption class="font-semibold">{t.chartTitle}</figcaption>
+      <div class="version-chart mt-8" aria-hidden="true">
+        {bars.map(({ tag, date, downloads }, i) => (
+          <div class="version-bar">
+            <div class="version-plot">
+              <span class="version-column" style={`height:${(downloads / max) * 100}%`}>
+                {labeled.includes(i) && <span class="version-value">{compactNumber(downloads)}</span>}
+              </span>
+            </div>
+            <span class:list={['version-name', !labeled.includes(i) && 'max-sm:invisible']}>{version(tag)}</span>
+            <span class="version-tooltip">
+              <strong>{full(downloads)}</strong>
+              {` ${t.downloads}`}
+              <br />
+              {version(tag)} · {formatDate(new Date(date), 'short', lang)}
+            </span>
+          </div>
+        ))}
+      </div>
+      <table class="sr-only">
+        <caption>{t.chartTitle}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{t.version}</th>
+            <th scope="col">{t.downloads}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {bars.map(({ tag, downloads }) => (
+            <tr>
+              <th scope="row">{version(tag)}</th>
+              <td>{full(downloads)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </figure>
+  )
+}
+
+<style>
+  .version-chart {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+  .version-bar {
+    position: relative;
+    text-align: center;
+  }
+  .version-plot {
+    display: flex;
+    height: 9rem;
+    align-items: end;
+    justify-content: center;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .version-column {
+    position: relative;
+    width: min(1.5rem, 70%);
+    min-height: 2px;
+    border-radius: 4px 4px 0 0;
+    background: hsl(var(--nemux-link));
+    transition: opacity 0.15s ease;
+  }
+  .version-chart:hover .version-bar:not(:hover) .version-column {
+    opacity: 0.45;
+  }
+  .version-value {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    translate: -50% -0.25rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .version-name {
+    display: block;
+    margin-top: 0.375rem;
+    font-size: 0.6875rem;
+    white-space: nowrap;
+    color: var(--color-muted-foreground);
+    font-variant-numeric: tabular-nums;
+  }
+  .version-tooltip {
+    position: absolute;
+    z-index: 10;
+    bottom: calc(100% + 0.25rem);
+    left: 50%;
+    translate: -50% 0;
+    border: 1px solid var(--color-border);
+    border-radius: 0.375rem;
+    background: var(--color-background);
+    padding: 0.375rem 0.625rem;
+    font-size: 0.75rem;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    box-shadow: 0 4px 16px rgb(0 0 0 / 0.2);
+    transition: opacity 0.15s ease;
+  }
+  .version-bar:hover .version-tooltip {
+    opacity: 1;
+  }
+  /* keep the tooltip inside the page at the edges */
+  .version-bar:nth-child(-n + 2) .version-tooltip {
+    left: 0;
+    translate: 0 0;
+  }
+  .version-bar:nth-last-child(-n + 2) .version-tooltip {
+    right: 0;
+    left: auto;
+    translate: 0 0;
+  }
+</style>

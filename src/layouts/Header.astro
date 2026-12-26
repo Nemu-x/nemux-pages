@@ -1,5 +1,6 @@
 ---
 import { HEADER_LINKS } from '~/config'
+import { getLocale, isTranslated, localePath, localize, useTranslations } from '~/i18n'
 import ThemeToggle from '~/components/theme/ThemeToggle'
 import HeaderGradient from '~/components/theme/HeaderGradient.astro'
 import SectionDivider from '~/components/base/SectionDivider.astro'
@@ -7,37 +8,39 @@ import HeaderLink from '~/components/base/HeaderLink.astro'
 import SearchSwitch from '~/components/base/SearchSwitch.astro'
 import { Image } from 'astro:assets'
 import favicon from '../../public/favicon.svg'
-import { withBase } from '~/lib/utils'
+import LanguageSwitch from '~/components/base/LanguageSwitch.astro'
+
+const locale = getLocale(Astro.url)
+const { nav } = useTranslations(locale)
 ---
 
 <HeaderGradient />
 <header>
   <div class="mx-auto global-layout-width flex justify-between px-6 sm:px-8 py-4 lg:px-8">
     <div class="flex gap-3 sm:gap-6 items-center flex-shrink-0">
-      <a href={withBase('/')} class="pointer-events-auto select-none" transition:persist>
+      <a href={localePath('/', locale)} class="pointer-events-auto select-none">
         <Image src={favicon} width={1000} height={1000} alt="Logo" class="w-8 h-8" densities={[1, 2]} loading="eager" />
       </a>
       <div class="flex gap-1">
         {
-          HEADER_LINKS.map((link) => {
-            const isExternal = link.url.startsWith('http')
-            return (
-              <HeaderLink
-                href={link.url}
-                background
-                target={isExternal ? '_blank' : undefined}
-                rel={isExternal ? 'noopener noreferrer' : undefined}
-              >
-                {link.name}
-              </HeaderLink>
-            )
-          })
+          HEADER_LINKS.map(({ key, url }) => (
+            <HeaderLink
+              href={isTranslated(url) ? localize(url, locale) : url}
+              background
+              class={key === 'posts' ? 'max-[26rem]:hidden' : undefined}
+            >
+              {nav[key]}
+            </HeaderLink>
+          ))
         }
       </div>
     </div>
-    <div class="flex gap-2 items-center" transition:persist="header-theme-toggle">
-      <SearchSwitch />
-      <ThemeToggle client:load />
+    <div class="flex gap-2 items-center">
+      <LanguageSwitch />
+      <div class="flex gap-2 items-center" transition:persist="header-theme-toggle">
+        <SearchSwitch />
+        <ThemeToggle client:load />
+      </div>
     </div>
   </div>
   <div class="relative global-layout-width mx-auto pointer-events-none">

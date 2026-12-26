@@ -1,10 +1,12 @@
 ---
 import type { CollectionEntry } from 'astro:content'
+import { getLocale, useTranslations } from '~/i18n'
 
 interface Props {
   project: CollectionEntry<'projects'>
 }
 
+const t = useTranslations(getLocale(Astro.url)).projects
 const { name, website, githubUrl, downloads } = Astro.props.project.data
 
 // Platform -> file of the latest release. Unknown platforms keep the link to the download page.
@@ -15,9 +17,9 @@ const targets = Object.fromEntries(
 )
 ---
 
-<a href={website} class="accent-button" data-download={JSON.stringify(targets)}>
+<a href={website} class="accent-button" data-download={JSON.stringify(targets)} data-for={t.downloadFor}>
   <span class="icon-[mdi--download] size-4" aria-hidden="true"></span>
-  <span><span class="sr-only">{name}: </span>Download<span data-download-os></span></span>
+  <span><span class="sr-only">{name}: </span>{t.download}<span data-download-os></span></span>
 </a>
 
 <script>
@@ -46,7 +48,7 @@ const targets = Object.fromEntries(
       const target = (JSON.parse(link.dataset.download!) as Record<string, Target>)[platform]
       if (!target) return
       link.href = target.url
-      link.querySelector('[data-download-os]')!.textContent = ` for ${target.os}`
+      link.querySelector('[data-download-os]')!.textContent = ` ${link.dataset.for} ${target.os}`
     })
   })
 </script>

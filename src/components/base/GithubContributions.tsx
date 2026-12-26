@@ -26,6 +26,8 @@ interface ErrorData {
 interface Props {
   username: string
   tooltipEnabled: boolean
+  lang?: string
+  labels: { none: string; one: string; many: string }
 }
 
 // ERROR图案配置
@@ -99,7 +101,7 @@ async function fetchContributions(username: string): Promise<Response> {
   return data as Response
 }
 
-export default function GithubContributions({ username, tooltipEnabled }: Props) {
+export default function GithubContributions({ username, tooltipEnabled, lang = 'en-US', labels }: Props) {
   const containerRef = useRef<HTMLDivElement>(null)
   const [data, setData] = useState<Response | null>(generatePlaceholderContributions())
   const [errorVisible, setErrorVisible] = useState(true)
@@ -142,7 +144,7 @@ export default function GithubContributions({ username, tooltipEnabled }: Props)
           <div key={weekIndex} className="grid grid-rows-7 gap-1">
             {week.map((contribution, dayIndex) => {
               const { date, count } = contribution
-              const formattedDate = new Date(date).toLocaleDateString('en-US', {
+              const formattedDate = new Date(date).toLocaleDateString(lang, {
                 weekday: 'long',
                 year: 'numeric',
                 month: 'long',
@@ -150,7 +152,7 @@ export default function GithubContributions({ username, tooltipEnabled }: Props)
               })
 
               const tooltipContent = `${formattedDate} — ${
-                count === 1 ? '1 contribution 💤' : count === 0 ? 'Rest day 🪴' : `${count} contributions`
+                count === 1 ? labels.one : count === 0 ? labels.none : labels.many.replace('{n}', String(count))
               }`
 
               return (

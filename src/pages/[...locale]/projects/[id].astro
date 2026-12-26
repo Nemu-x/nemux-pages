@@ -1,28 +1,35 @@
 ---
 import type { InferGetStaticPropsType } from 'astro'
 import { Image } from 'astro:assets'
+import { localePath, localeStaticPaths, useTranslations } from '~/i18n'
+import { localizeProject } from '~/i18n/project'
 import Layout from '~/layouts/Layout.astro'
 import SectionDivider from '~/components/base/SectionDivider.astro'
 import DownloadButton from '~/components/projects/DownloadButton.astro'
 import LanguageBar from '~/components/projects/LanguageBar.astro'
 import ReleaseRow from '~/components/projects/ReleaseRow.astro'
 import RepoStars from '~/components/projects/RepoStars.astro'
+import SlothIcon from '~/components/projects/SlothIcon.astro'
+import VersionChart from '~/components/projects/VersionChart.astro'
 import { getAllProjects, getProjectReleases } from '~/lib/data'
 import { compactNumber, getRepoStats } from '~/lib/stats'
 import { withBase } from '~/lib/utils'
 
 export async function getStaticPaths() {
   const projects = await getAllProjects()
-  return projects.map((project) => ({ params: { id: project.id }, props: { project } }))
+  return localeStaticPaths().flatMap(({ params, props }) =>
+    projects.map((project) => ({ params: { ...params, id: project.id }, props: { ...props, project } }))
+  )
 }
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>
 
 const RELEASES_SHOWN = 6
 
-const { project } = Astro.props
-const { name, tagline, description, platforms, icon, githubUrl, features, screenshots, downloads, install, links } = project.data
-const { stars, downloads: downloadCount, languages } = getRepoStats(githubUrl)
+const { project, locale } = Astro.props
+const t = useTranslations(locale).projects
+const { name, tagline, description, platforms, icon, githubUrl, features, screenshots, downloads, install, links } = localizeProject(project, locale)
+const { stars, downloads: downloadCount, languages, releases: versions } = getRepoStats(githubUrl)
 const releases = await getProjectReleases(project.id)
 const portrait = screenshots[0].src.height > screenshots[0].src.width
 ---
@@ -30,11 +37,11 @@ const portrait = screenshots[0].src.height > screenshots[0].src.width
 <Layout title={name} description={`${tagline}. ${description}`} image={`/og/projects/${project.id}.png`}>
   <div class="relative z-[1]" data-project={project.id}>
     <div class="px-6 sm:px-8 py-8 pb-10">
-      <a href={withBase('/projects')} class="project-link">
-        <span class="icon-[mdi--chevron-left] size-4" aria-hidden="true"></span>All projects
+      <a href={localePath('/projects', locale)} class="project-link">
+        <span class="icon-[mdi--chevron-left] size-4" aria-hidden="true"></span>{t.all}
       </a>
       <div class="mt-6 flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-7">
-        <Image src={icon} alt="" width={112} height={112} densities={[1, 2]} class="size-24 sm:size-28 rounded-3xl" loading="eager" />
+        <SlothIcon id={project.id} {icon} size={112} class="size-24 sm:size-28 rounded-3xl" transition:name={`project-${project.id}`} />
         <div>
           <h1 class="text-4xl sm:text-5xl tracking-tight">{name}</h1>
           <p class="mt-2 text-lg text-muted-foreground">{tagline}</p>
@@ -43,10 +50,10 @@ const portrait = screenshots[0].src.height > screenshots[0].src.width
       <p class="mt-6 text-pretty text-muted-foreground">{description}</p>
       <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
         <DownloadButton {project} />
-        <a href="#downloads" class="project-link">All downloads</a>
+        <a href="#downloads" class="project-link">{t.allDownloads}</a>
         <RepoStars {githubUrl} {stars} />
         <span class="project-stat">
-          <span class="icon-[mdi--tray-arrow-down] size-4" aria-hidden="true"></span>{compactNumber(downloadCount)}+ downloads
+          <span class="icon-[mdi--tray-arrow-down] size-4" aria-hidden="true"></span>{compactNumber(downloadCount)}+ {t.downloads}
         </span>
       </div>
       <ul class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">
@@ -64,7 +71,7 @@ const portrait = screenshots[0].src.height > screenshots[0].src.width
 
     <SectionDivider />
     <div class="project-glow px-6 sm:px-8 py-8">
-      <h2 class="sr-only">Screenshots</h2>
+      <h2 class="sr-only">{t.screenshots}</h2>
       <div class:list={['grid gap-4', portrait ? 'grid-cols-2 sm:grid-cols-4' : 'sm:grid-cols-2']}>
         {
           screenshots.map(({ src, alt }) => (
@@ -83,7 +90,7 @@ const portrait = screenshots[0].src.height > screenshots[0].src.width
 
     <SectionDivider />
     <div class="px-6 sm:px-8 py-8 pb-10">
-      <h2 class="text-2xl sm:text-3xl tracking-tight">What it does</h2>
+      <h2 class="text-2xl sm:text-3xl tracking-tight">{t.features}</h2>
       <dl class="mt-6 grid gap-x-10 gap-y-6 sm:grid-cols-2">
         {
           features.map(({ title, text }) => (
@@ -98,8 +105,8 @@ const portrait = screenshots[0].src.height > screenshots[0].src.width
 
     <SectionDivider />
     <div id="downloads" class="scroll-mt-8 px-6 sm:px-8 py-8 pb-10">
-      <h2 class="text-2xl sm:text-3xl tracking-tight">Downloads</h2>
-      <p class="mt-1 text-muted-foreground">Always the latest release, straight from GitHub.</p>
+      <h2 class="text-2xl sm:text-3xl tracking-tight">{t.downloadsTitle}</h2>
+      <p class="mt-1 text-muted-foreground">{t.downloadsLead}</p>
       <dl class="mt-6 grid gap-5">
         {
           downloads.map(({ os, files }) => (
@@ -129,23 +136,24 @@ const portrait = screenshots[0].src.height > screenshots[0].src.width
           ))
         }
       </dl>
+      <VersionChart releases={versions} />
     </div>
 
     <SectionDivider />
     <div class="px-6 sm:px-8 py-8">
-      <h2 class="mb-5 text-2xl sm:text-3xl tracking-tight">Under the hood</h2>
+      <h2 class="mb-5 text-2xl sm:text-3xl tracking-tight">{t.code}</h2>
       <LanguageBar {languages} size="lg" />
-      <p class="mt-4 text-sm text-muted-foreground">Runs on {platforms.join(', ')}.</p>
+      <p class="mt-4 text-sm text-muted-foreground">{t.runsOn} {platforms.join(', ')}</p>
     </div>
 
     <SectionDivider />
     <div class="px-6 sm:px-8 py-8 pb-10">
       <div class="mb-3 flex items-baseline justify-between gap-4">
-        <h2 class="text-2xl sm:text-3xl tracking-tight">Releases</h2>
+        <h2 class="text-2xl sm:text-3xl tracking-tight">{t.releases}</h2>
         {
           releases.length > RELEASES_SHOWN && (
             <a href={withBase(`/tags/${project.id}`)} class="text-sm text-accent-link hover:underline">
-              All {releases.length}
+              {t.allReleases} {releases.length}
             </a>
           )
         }

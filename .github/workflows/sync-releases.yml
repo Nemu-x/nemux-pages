@@ -3,6 +3,9 @@ name: Sync release posts
 on:
   schedule:
     - cron: '23 */6 * * *'
+    # Weekly refresh of stars and downloads. The commit also keeps the repo active:
+    # GitHub turns schedules off after 60 days without one.
+    - cron: '47 4 * * 1'
   workflow_dispatch:
 
 permissions:
@@ -40,7 +43,8 @@ jobs:
       - name: Sync releases into posts
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: pnpm tsx scripts/sync-releases.ts
+          STATS: ${{ (github.event_name == 'workflow_dispatch' || github.event.schedule == '47 4 * * 1') && '--stats' || '' }}
+        run: pnpm tsx scripts/sync-releases.ts $STATS
 
       - name: Commit and push changes
         run: |
@@ -49,6 +53,7 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add src/content
             git commit -m "chore: sync release posts and project stats"
+            git pull --rebase
             git push
           else
             echo "Nothing to commit."

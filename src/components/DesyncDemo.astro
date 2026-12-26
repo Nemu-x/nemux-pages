@@ -1,0 +1,292 @@
+---
+import { getLocale, useTranslations } from '~/i18n'
+
+const t = useTranslations(getLocale(Astro.url)).desync.demo
+const lanes = [
+  { id: 'without', title: t.without, caption: t.blocked, pieces: ['youtube.com'] },
+  { id: 'with', title: t.with, caption: t.passed, pieces: ['you', 'tube', '.com'] },
+]
+// Pieces sit side by side: each one is as wide as its text plus one character.
+const offset = (pieces: string[], i: number) => pieces.slice(0, i).reduce((sum, piece) => sum + piece.length + 1, 0)
+---
+
+<div class="demo">
+  {
+    lanes.map(({ id, title, caption, pieces }) => (
+      <figure class:list={['demo-lane', `demo-${id}`]}>
+        <figcaption>
+          <h3 class="font-semibold">{title}</h3>
+          <p class="text-sm text-muted-foreground">{caption}</p>
+        </figcaption>
+        <div class="demo-stage" aria-hidden="true">
+          <div class="demo-nodes">
+            <span>
+              <span class="icon-[mdi--laptop] size-6" />
+              {t.you}
+            </span>
+            <span class="demo-filter">
+              <span class="icon-[mdi--eye-outline] size-6" />
+              {t.filter}
+            </span>
+            <span class="demo-site">
+              <span class="icon-[mdi--web] size-6" />
+              {t.site}
+            </span>
+          </div>
+          <div class="demo-road">
+            <span class="demo-gate" />
+            {pieces.map((piece, i) => (
+              <span
+                class="demo-packet"
+                style={`--x:${offset(pieces, i)}ch;--w:${piece.length + 1}ch;--total:${offset(pieces, pieces.length)}ch;--delay:${(pieces.length - 1 - i) * 0.45}s`}
+              >
+                {piece}
+              </span>
+            ))}
+            <span class="demo-result">
+              <span class:list={['size-5', id === 'with' ? 'icon-[mdi--check-circle]' : 'icon-[mdi--close-circle]']} />
+            </span>
+          </div>
+        </div>
+      </figure>
+    ))
+  }
+  <div class="mt-5 flex items-start justify-between gap-6 text-xs text-muted-foreground">
+    <p>{t.note}</p>
+    <label class="demo-pause">
+      <input type="checkbox" class="sr-only" autocomplete="off" />{t.pause}
+    </label>
+  </div>
+</div>
+
+<style>
+  .demo {
+    --bad: #dc2626;
+    --good: #15803d;
+  }
+  :global(.dark) .demo {
+    --bad: #f87171;
+    --good: #4ade80;
+  }
+  .demo-lane + .demo-lane {
+    margin-top: 2rem;
+  }
+  .demo-stage {
+    margin-top: 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.75rem;
+    padding: 1rem;
+  }
+  .demo-nodes {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    font-size: 0.75rem;
+    color: var(--color-muted-foreground);
+  }
+  .demo-nodes > span {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    justify-self: start;
+  }
+  .demo-nodes > span:last-child {
+    justify-self: end;
+  }
+  .demo-road {
+    position: relative;
+    container-type: inline-size;
+    height: 3.5rem;
+    margin-top: 0.5rem;
+    background: linear-gradient(var(--color-border), var(--color-border)) center / 100% 1px no-repeat;
+  }
+  .demo-gate {
+    position: absolute;
+    inset-block: 0;
+    left: 50%;
+    translate: -50% 0;
+    border-left: 3px dashed var(--color-muted-foreground);
+  }
+  .demo-packet {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: var(--w);
+    margin-top: -0.875rem;
+    border-radius: 0.375rem;
+    background: hsl(var(--nemux-accent));
+    font-family: var(--font-geist-mono);
+    font-size: 0.75rem;
+    line-height: 1.75rem;
+    text-align: center;
+    color: #fff;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.25);
+    animation: 6s linear infinite both;
+    animation-delay: var(--delay);
+  }
+  .demo-result {
+    position: absolute;
+    top: 50%;
+    display: grid;
+    border-radius: 999px;
+    background: var(--color-background);
+    animation: 6s linear infinite both;
+  }
+
+  /* Without: the whole name reaches the gate and is stopped there. */
+  .demo-without .demo-packet {
+    --stop: calc(50cqw - var(--total));
+    transform: translateX(var(--stop));
+    background: var(--bad);
+    animation-name: demo-stopped;
+  }
+  :global(.dark) .demo-without .demo-packet {
+    color: #1c0a0a;
+  }
+  .demo-without .demo-result {
+    left: 50%;
+    translate: -50% -50%;
+    color: var(--bad);
+    animation-name: demo-blocked;
+  }
+  .demo-without .demo-gate {
+    border-color: var(--bad);
+    animation: demo-gate 6s linear infinite both;
+  }
+  @keyframes demo-stopped {
+    0% {
+      opacity: 0;
+      transform: translateX(0);
+      background: hsl(var(--nemux-accent));
+      color: #fff;
+    }
+    6%,
+    12% {
+      opacity: 1;
+      transform: translateX(0);
+      animation-timing-function: ease-in;
+    }
+    38% {
+      transform: translateX(var(--stop));
+      background: hsl(var(--nemux-accent));
+      color: #fff;
+    }
+    42%,
+    70% {
+      opacity: 1;
+      transform: translateX(var(--stop));
+    }
+    80%,
+    100% {
+      opacity: 0;
+      transform: translateX(var(--stop)) translateY(0.75rem);
+    }
+  }
+  @keyframes demo-gate {
+    0%,
+    38%,
+    96%,
+    100% {
+      border-color: var(--color-muted-foreground);
+    }
+    42%,
+    90% {
+      border-color: var(--bad);
+    }
+  }
+  @keyframes demo-blocked {
+    0%,
+    38% {
+      opacity: 0;
+      scale: 0.4;
+    }
+    43%,
+    90% {
+      opacity: 1;
+      scale: 1;
+    }
+    96%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  /* With: the pieces go one by one and line up again at the site. */
+  .demo-with .demo-packet {
+    --end: calc(100cqw - var(--total) - 1.75rem + var(--x));
+    transform: translateX(var(--end));
+    animation-name: demo-passed;
+  }
+  .demo-with .demo-result {
+    right: 0;
+    translate: 0 -50%;
+    color: var(--good);
+    animation-name: demo-arrived;
+  }
+  @keyframes demo-passed {
+    0% {
+      opacity: 0;
+      transform: translateX(var(--x));
+    }
+    5%,
+    10% {
+      opacity: 1;
+      transform: translateX(var(--x));
+      animation-timing-function: ease-in-out;
+    }
+    55%,
+    90% {
+      opacity: 1;
+      transform: translateX(var(--end));
+    }
+    95%,
+    100% {
+      opacity: 0;
+      transform: translateX(var(--end));
+    }
+  }
+  @keyframes demo-arrived {
+    0%,
+    70% {
+      opacity: 0;
+      scale: 0.4;
+    }
+    75%,
+    92% {
+      opacity: 1;
+      scale: 1;
+    }
+    96%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  .demo-pause {
+    flex-shrink: 0;
+    cursor: pointer;
+    border: 1px solid var(--color-border);
+    border-radius: 0.375rem;
+    padding: 0.25rem 0.625rem;
+  }
+  .demo-pause:has(:checked) {
+    border-color: hsl(var(--nemux-link));
+    color: hsl(var(--nemux-link));
+  }
+  .demo-pause:has(:focus-visible) {
+    outline: 2px solid hsl(var(--ring));
+  }
+  .demo:has(.demo-pause :checked) :is(.demo-packet, .demo-result, .demo-gate) {
+    animation-play-state: paused;
+  }
+
+  /* Still picture: the end of both stories. */
+  @media (prefers-reduced-motion: reduce) {
+    .demo :is(.demo-packet, .demo-result, .demo-gate) {
+      animation: none;
+    }
+    .demo-pause {
+      display: none;
+    }
+  }
+</style>

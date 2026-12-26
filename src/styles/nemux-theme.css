@@ -1,6 +1,17 @@
 /* Nemux — violet accents on the Litos base */
 
 @layer base {
+  /* Geist and Lexend have no Cyrillic; Chinese uses the fonts of the system. */
+  html:lang(ru) {
+    --font-lexend: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
+    --font-sans: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
+  }
+
+  html:lang(zh) {
+    --font-lexend: 'Lexend', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif;
+    --font-sans: 'Geist', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif;
+  }
+
   :root {
     --nemux-on-accent: 0 0% 100%;
     --nemux-accent: 263 65% 50%;
@@ -108,5 +119,35 @@
   .accent-button:focus-visible {
     outline: 2px solid hsl(var(--ring));
     outline-offset: 2px;
+  }
+}
+
+/* The app icons sleep until someone points at them. */
+.sloth-eyes {
+  opacity: 0;
+  transition: opacity 0.12s ease 0.05s;
+}
+
+.sloth-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scaleY(0.1);
+  transition: transform 0.25s ease;
+}
+
+:is(a, button, .group, .guide-answer):is(:hover, :focus-visible) .sloth-eyes,
+.awake .sloth-eyes {
+  opacity: 1;
+  transition-delay: 0s;
+}
+
+:is(a, button, .group, .guide-answer):is(:hover, :focus-visible) .sloth-eye,
+.awake .sloth-eye {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sloth-eye {
+    transition: none;
   }
 }

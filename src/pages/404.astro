@@ -1,84 +1,92 @@
 ---
 import Layout from '~/layouts/Layout.astro'
-import { withBase } from '~/lib/utils'
+import SlothIcon from '~/components/projects/SlothIcon.astro'
+import { localePath, LOCALES, useTranslations } from '~/i18n'
+import { getAllProjects } from '~/lib/data'
 
-const homeUrl = withBase('/')
+const t = useTranslations('en').notFound
+const sloth = (await getAllProjects()).find(({ id }) => id === 'slothclash')!
+// GitHub Pages serves this one file for every missing address, so the script below picks the language.
+const texts = Object.fromEntries(LOCALES.map((locale) => [locale, { ...useTranslations(locale).notFound, url: localePath('/', locale) }]))
 ---
 
-<Layout title="Page Not Found" description="404 Page">
-  <div class="not-found flex-1 flex justify-center font-mono">
-    <div class="relative z-[1] w-full global-layout-width py-12 px-8 text-sm">
-      <div class="flex items-center text-muted-foreground mb-2 animate-fade-in">
-        <span class="text-green-500 mr-2 w-4 text-center">$</span>
-        <span class="animate-typing" style="animation-delay: 0s;">Nice to meet you!</span>
-      </div>
-      <div class="flex items-center text-muted-foreground mb-2 animate-fade-in" style="animation-delay: 0.3s">
-        <span class="text-green-500 mr-2 w-4 text-center">$</span>
-        <span class="animate-typing" style="animation-delay: 0.3s">cd /home</span>
-      </div>
-      <div class="flex items-center text-muted-foreground mb-2 animate-fade-in" style="animation-delay: 0.5s">
-        <span class="text-red-500 mr-2 w-4 text-center">✗</span>
-        <span class="animate-typing" style="animation-delay: 0.5s">Error: Directory not found!</span>
-      </div>
-      <div class="flex items-center text-muted-foreground mb-2 animate-fade-in" style="animation-delay: 0.7s">
-        <span class="text-green-500 mr-2 w-4 text-center">$</span>
-        <span class="animate-typing text-muted-foreground/50" style="animation-delay: 0.7s">Available commands:</span>
-      </div>
-      <div class="flex items-center text-muted-foreground mb-2 ml-5 animate-fade-in" style="animation-delay: 0.9s">
-        <span class="text-blue-500 mr-2 w-4 text-center">›</span>
-        <span class="animate-typing cursor-pointer hover:text-foreground" style="animation-delay: 0.9s" onclick="history.back()">cd ..</span
-        >
-      </div>
-      <div class="flex items-center text-muted-foreground mb-2 ml-5 animate-fade-in" style="animation-delay: 1.1s">
-        <span class="text-blue-500 mr-2 w-4 text-center">›</span>
-        <span class="animate-typing cursor-pointer hover:text-foreground" style="animation-delay: 1.1s" onclick={`window.location.href='${homeUrl}'`}
-          >cd /</span
-        >
-      </div>
-    </div>
+<Layout title={t.title} description={t.text}>
+  <div class="relative z-[1] flex flex-col items-center px-6 py-20 text-center" data-not-found={JSON.stringify(texts)}>
+    <button type="button" class="sloth-nap relative cursor-pointer rounded-[2.5rem]" aria-label={t.text}>
+      <SlothIcon id={sloth.id} icon={sloth.data.icon} size={192} class="size-48 rounded-[2.5rem]" />
+      <span class="sloth-zzz" aria-hidden="true"><span>z</span><span>z</span><span>z</span></span>
+    </button>
+    <h1 class="mt-10 text-4xl sm:text-5xl tracking-tight" data-text="title">{t.title}</h1>
+    <p class="mt-3 text-muted-foreground"><span data-text="text">{t.text}</span></p>
+    <a href={localePath('/', 'en')} class="accent-button mt-8" data-text="home">{t.home}</a>
   </div>
 </Layout>
 
 <style>
-  .animate-typing {
-    animation: typing 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-    overflow: hidden;
-    white-space: nowrap;
-    display: inline-block;
+  .sloth-zzz {
+    position: absolute;
+    right: -0.5rem;
+    top: -1rem;
+    font-family: var(--font-lexend);
+    color: hsl(var(--nemux-link));
+    transition: opacity 0.2s ease;
   }
-
-  @keyframes typing {
-    from {
-      width: 0ch;
-    }
-    to {
-      width: var(--typing-width, 20ch);
-    }
+  .sloth-zzz span {
+    position: absolute;
+    animation: zzz 3.6s ease-in-out infinite both;
   }
-
-  @keyframes fadeIn {
-    0% {
-      opacity: 0;
-      transform: translateY(-4px);
-    }
-    100% {
-      opacity: 1;
-      transform: translateY(0);
-    }
+  .sloth-zzz span:nth-child(1) {
+    font-size: 1.25rem;
   }
-
-  .animate-fade-in {
-    animation: fadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  .sloth-zzz span:nth-child(2) {
+    left: 1rem;
+    top: -1.25rem;
+    font-size: 1.625rem;
+    animation-delay: 0.5s;
+  }
+  .sloth-zzz span:nth-child(3) {
+    left: 2.25rem;
+    top: -2.75rem;
+    font-size: 2rem;
+    animation-delay: 1s;
+  }
+  .sloth-nap:is(:hover, :focus-visible, .awake) .sloth-zzz {
     opacity: 0;
-    will-change: transform;
+  }
+  @keyframes zzz {
+    0%,
+    100% {
+      opacity: 0;
+      transform: translateY(0.5rem);
+    }
+    30%,
+    70% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sloth-zzz span {
+      animation: none;
+    }
   }
 </style>
 
 <script>
-  document.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll('.animate-typing').forEach((el) => {
-      const text = el.textContent || ''
-      ;(el as HTMLElement).style.setProperty('--typing-width', `${text.length}ch`)
+  document.addEventListener('astro:page-load', () => {
+    const page = document.querySelector<HTMLElement>('[data-not-found]')
+    if (!page) return
+    const all = JSON.parse(page.dataset.notFound!)
+    const locale = location.pathname.match(/\/(ru|zh)(\/|$)/)?.[1] ?? 'en'
+    const t = all[locale]
+    if (locale !== 'en') document.documentElement.lang = locale === 'zh' ? 'zh-CN' : locale
+    page.querySelectorAll<HTMLElement>('[data-text]').forEach((el) => (el.textContent = t[el.dataset.text!]))
+    page.querySelector<HTMLAnchorElement>('a[data-text="home"]')!.href = t.url
+    const sloth = page.querySelector('.sloth-nap')!
+    sloth.setAttribute('aria-label', t.text)
+    sloth.addEventListener('click', () => {
+      sloth.classList.add('awake')
+      page.querySelector('[data-text="text"]')!.textContent = t.awake
     })
   })
 </script>

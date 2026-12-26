@@ -1,12 +1,14 @@
 ---
-import { PROJECTS_CONFIG } from '~/config'
+import { localeStaticPaths, useTranslations } from '~/i18n'
 import Layout from '~/layouts/Layout.astro'
 import SectionDivider from '~/components/base/SectionDivider.astro'
 import PageTitle from '~/components/base/PageTitle.astro'
 import ProjectCard from '~/components/projects/ProjectCard.astro'
 import { getAllProjects } from '~/lib/data'
 
-const { title, description, introduce } = PROJECTS_CONFIG
+export const getStaticPaths = localeStaticPaths
+
+const { title, description, lead: introduce } = useTranslations(Astro.props.locale).projects
 const projects = await getAllProjects()
 ---
 

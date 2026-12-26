@@ -5,6 +5,8 @@ export interface RepoStats {
   downloads: number
   /** Bytes of code per language, as reported by GitHub */
   languages: Record<string, number>
+  /** Downloads per release, newest first */
+  releases: { tag: string; date: string; downloads: number }[]
 }
 
 const repos = stats.repos as unknown as Record<string, RepoStats>
@@ -13,7 +15,7 @@ const mergedPullRequests: Record<string, number> = stats.mergedPullRequests
 const repoName = (githubUrl: string) => new URL(githubUrl).pathname.slice(1)
 
 export function getRepoStats(githubUrl: string): RepoStats {
-  return repos[repoName(githubUrl)] ?? { stars: 0, downloads: 0, languages: {} }
+  return repos[repoName(githubUrl)] ?? { stars: 0, downloads: 0, languages: {}, releases: [] }
 }
 
 export function getMergedPullRequests(repo: string): number {

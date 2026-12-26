@@ -4,7 +4,9 @@ import '~/styles/nemux-theme.css'
 import '~/styles/markdown.css'
 import '~/styles/lqip.css'
 import '~/styles/github-card.css'
+import '@fontsource-variable/manrope/wght.css'
 import { SITE } from '~/config'
+import { getLocale, LOCALE_INFO } from '~/i18n'
 import Head from '~/components/base/Head.astro'
 import Header from './Header.astro'
 import Footer from './Footer.astro'
@@ -20,7 +22,12 @@ const { title, description, image, disableViewTransition }: Props = Astro.props
 ---
 
 <!doctype html>
-<html lang={SITE.lang} class="dark" transition:name="root" transition:animate={SITE.transition && !disableViewTransition ? 'fade' : 'none'}>
+<html
+  lang={LOCALE_INFO[getLocale(Astro.url)].lang}
+  class="dark"
+  transition:name="root"
+  transition:animate={SITE.transition && !disableViewTransition ? 'fade' : 'none'}
+>
   <head>
     <Head title={`${title} | ${SITE.title}`} {description} {image} />
   </head>

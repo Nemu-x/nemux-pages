@@ -1,0 +1,44 @@
+---
+import { isTranslated, localePath, LOCALES, LOCALE_INFO, splitPath, useTranslations } from '~/i18n'
+
+const { locale, path } = splitPath(Astro.url.pathname)
+// Posts are English only: from there, another language leads to its home page.
+const target = isTranslated(path) ? path : '/'
+---
+
+<details class="language-switch relative">
+  <summary
+    class="flex cursor-pointer list-none items-center gap-1 text-sm font-medium text-foreground/70 transition-colors hover:text-foreground [&::-webkit-details-marker]:hidden"
+  >
+    <span class="icon-[mdi--translate] size-5" aria-hidden="true"></span>
+    <span class="max-sm:sr-only"><span class="sr-only">{useTranslations(locale).nav.language}: </span>{LOCALE_INFO[locale].short}</span>
+  </summary>
+  <ul class="absolute right-0 top-full z-50 mt-2 min-w-36 border border-border bg-background py-1 shadow-lg">
+    {
+      LOCALES.map((l) => (
+        <li>
+          <a
+            href={l === locale && path !== '/404' ? Astro.url.pathname : localePath(target, l)}
+            lang={LOCALE_INFO[l].lang}
+            hreflang={LOCALE_INFO[l].lang}
+            aria-current={l === locale ? 'true' : undefined}
+            class:list={['block px-4 py-2 text-sm hover:bg-accent', l === locale ? 'font-semibold text-accent-link' : 'text-foreground']}
+          >
+            {LOCALE_INFO[l].name}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</details>
+
+<script>
+  // Close the menu on an outside click or Escape.
+  const close = () => document.querySelector('.language-switch[open]')?.removeAttribute('open')
+  document.addEventListener('click', (event) => {
+    if (!(event.target as Element).closest('.language-switch')) close()
+  })
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') close()
+  })
+</script>

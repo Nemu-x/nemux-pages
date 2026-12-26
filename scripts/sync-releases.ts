@@ -6,7 +6,7 @@
  *   after CUTOFF that don't have a post yet (drafts/prereleases skipped).
  * - Refreshes src/content/stats.json (stars, downloads, languages), but only when
  *   there is a new post: a changed number alone is not worth a commit and a deploy.
- *   Pass --stats to refresh it anyway.
+ *   Pass --stats to refresh it anyway (the workflow does so once a week).
  *
  * Auth is optional: set GITHUB_TOKEN to raise the API rate limit.
  * Run: pnpm tsx scripts/sync-releases.ts
@@ -113,6 +113,9 @@ async function syncPosts(entry: TrackedRepo): Promise<string[]> {
   return created
 }
 
+/** Releases shown in the chart of a project page. */
+const CHART_RELEASES = 12
+
 /** Other repos shown on the site; only their stats are needed. */
 const EXTRA_REPOS = ['Nemu-x/desync', 'Nemu-x/clash-companion', 'Nemu-x/nemux-ledger']
 const UPSTREAM_REPOS = ['MetaCubeX/mihomo', 'getmikan/Citrus', 'clash-verge-rev/clash-verge-rev', 'PasarGuard/panel']
@@ -121,10 +124,21 @@ async function repoStats(repo: string) {
   const [info, languages, releases] = await Promise.all([
     api<{ stargazers_count: number }>(`/repos/${repo}`),
     api<Record<string, number>>(`/repos/${repo}/languages`),
-    api<{ assets: { download_count: number }[] }[]>(`/repos/${repo}/releases?per_page=100`),
+    api<(Release & { assets: { download_count: number }[] })[]>(`/repos/${repo}/releases?per_page=100`),
   ])
-  const downloads = releases.flatMap((release) => release.assets).reduce((sum, asset) => sum + asset.download_count, 0)
-  return { stars: info.stargazers_count, downloads, languages }
+  const perRelease = releases.map((release) => ({
+    release,
+    downloads: release.assets.reduce((sum, asset) => sum + asset.download_count, 0),
+  }))
+  return {
+    stars: info.stargazers_count,
+    downloads: perRelease.reduce((sum, { downloads }) => sum + downloads, 0),
+    languages,
+    releases: perRelease
+      .filter(({ release }) => !release.draft && !release.prerelease)
+      .slice(0, CHART_RELEASES)
+      .map(({ release, downloads }) => ({ tag: release.tag_name, date: release.published_at.slice(0, 10), downloads })),
+  }
 }
 
 async function mergedPullRequests(repo: string): Promise<number> {
@@ -155,6 +169,11 @@ if (createdAll.length) {
 }
 
 if (createdAll.length || process.argv.includes('--stats')) {
-  await syncStats()
-  console.log('Stats refreshed.')
+  // New posts matter more than fresh numbers: if this fails, keep the old stats and let the posts go out.
+  try {
+    await syncStats()
+    console.log('Stats refreshed.')
+  } catch (error) {
+    console.log(`::warning::Stats were not refreshed: ${error instanceof Error ? error.message : error}`)
+  }
 }

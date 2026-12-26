@@ -1,0 +1,63 @@
+---
+import type { ImageMetadata } from 'astro'
+import { Image } from 'astro:assets'
+
+interface Props {
+  /** Project id */
+  id: string
+  icon: ImageMetadata
+  alt?: string
+  /** Largest display size in pixels */
+  size: number
+  class?: string
+  [key: string]: any
+}
+
+const { id, icon, alt = '', size, class: className, ...rest } = Astro.props
+
+/** Eye positions in the 1024x1024 artwork: center, scale, tilt and the fur color that hides the closed lashes. */
+const EYES: Record<string, { fur: string; tilt: number; scale: number; at: [number, number][] }> = {
+  slothclash: {
+    fur: '#4b382e',
+    tilt: 0,
+    scale: 1,
+    at: [
+      [377, 456],
+      [647, 456],
+    ],
+  },
+  clashfest: {
+    fur: '#403530',
+    tilt: -14,
+    scale: 0.7,
+    at: [
+      [388, 402],
+      [563, 354],
+    ],
+  },
+}
+const eyes = EYES[id]
+---
+
+<span class:list={['relative block shrink-0 overflow-hidden', className]} {...rest}>
+  <Image src={icon} {alt} width={size} height={size} densities={[1, 2]} class="size-full" loading="eager" />
+  {
+    eyes && (
+      <svg class="sloth-eyes absolute inset-0 size-full" viewBox="0 0 1024 1024" aria-hidden="true">
+        {eyes.at.map(([x, y]) => (
+          <g transform={`translate(${x} ${y}) rotate(${eyes.tilt}) scale(${eyes.scale})`}>
+            <ellipse rx="66" ry="34" cy="4" fill={eyes.fur} />
+            <g class="sloth-eye">
+              <circle r="46" cy="-6" fill="#f6ead8" />
+              <circle r="33" cy="-2" fill="#6b3f1d" />
+              <circle r="20" cy="-2" fill="#120c09" />
+              <circle r="9" cx="12" cy="-15" fill="#fff" />
+              <path d="M-50 -20 Q0 -46 50 -20 V-60 H-50 Z" fill={eyes.fur} />
+              <path d="M-46 -20 Q0 -46 46 -20" fill="none" stroke="#16100d" stroke-width="9" stroke-linecap="round" />
+            </g>
+          </g>
+        ))}
+      </svg>
+    )
+  }
+</span>

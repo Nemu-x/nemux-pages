@@ -1,10 +1,13 @@
 ---
+import { getLocale, useTranslations } from '~/i18n'
+
 interface Props {
   /** GitHub URL of the repository */
   githubUrl: string
   stars: number
 }
 
+const t = useTranslations(getLocale(Astro.url))
 const { githubUrl, stars } = Astro.props
 const repo = new URL(githubUrl).pathname.slice(1)
 ---
@@ -12,7 +15,7 @@ const repo = new URL(githubUrl).pathname.slice(1)
 <a href={githubUrl} target="_blank" rel="noopener noreferrer" class="project-link">
   <span class="icon-[mdi--github] size-4" aria-hidden="true"></span>
   <span class="tabular-nums" data-repo-stars={repo}>{stars}</span>
-  <span class="sr-only">stars on GitHub</span>
+  <span class="sr-only">{t.projects.stars}</span>
   <span class="icon-[mdi--star] size-3.5" aria-hidden="true"></span>
 </a>
 

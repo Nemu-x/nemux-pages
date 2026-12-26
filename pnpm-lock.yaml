@@ -72,6 +72,9 @@ importers:
       '@expressive-code/plugin-line-numbers':
         specifier: ^0.41.7
         version: 0.41.7
+      '@fontsource-variable/manrope':
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource/lexend':
         specifier: ^6.0.0
         version: 6.0.0
@@ -633,6 +636,9 @@ packages:
 
   '@floating-ui/utils@0.2.11':
     resolution: {integrity: sha512-RiB/yIh78pcIxl6lLMG0CgBXAZ2Y0eVHqMPYugu+9U0AeT6YBeiJpf7lbdJNIugFP5SIjwNRgo4DhR1Qxi26Gg==}
+
+  '@fontsource-variable/manrope@6.0.0':
+    resolution: {integrity: sha512-O4giCPekPifcPoOHtKctNVySRelMBhV90JWQr5hWvU/nwRndJ2vl18owMAxeGh4mn2FY2L4+nEyBKLt2wxm9nQ==}
 
   '@fontsource/lexend@6.0.0':
     resolution: {integrity: sha512-VwVExYbpZ7QO+btKxr0RFTwi8gKuBZFOllWwWhUc8Hg4/qTti5YQXXfej29JNgiBQ/iTlfygUlu9YQ5diyB2DQ==}
@@ -3983,6 +3989,8 @@ snapshots:
       tabbable: 6.4.0
 
   '@floating-ui/utils@0.2.11': {}
+
+  '@fontsource-variable/manrope@6.0.0': {}
 
   '@fontsource/lexend@6.0.0': {}
 

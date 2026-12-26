@@ -4,7 +4,7 @@ Home of the open-source apps by [Nemu-x](https://github.com/Nemu-x): SlothClash,
 
 **Live site:** [nemux.dev](https://nemux.dev/)
 
-Built with [Litos](https://github.com/Dnzzk2/Litos) (Astro 5 + React + TailwindCSS).
+Built with [Litos](https://github.com/Dnzzk2/Litos) (Astro 6 + React + TailwindCSS).
 
 ## Prerequisites
 
@@ -45,7 +45,15 @@ Use: `nemux`, `slothclash`, `clashfest`, `swissknife`, `release`
 
 ## Automatic release posts
 
-`.github/workflows/sync-releases.yml` runs every 6 hours (and on manual dispatch): it checks GitHub releases of SlothClash, ClashFest, and SwissKnife-for-MS-Graph via `scripts/sync-releases.ts`, creates a post for each new release (refreshing `src/content/stats.json` along the way), commits, and triggers the Pages deploy. Without a new release nothing is committed. To refresh the numbers by hand: `pnpm tsx scripts/sync-releases.ts --stats`. Manually written posts are never touched — a release is skipped if a post folder with its slug already exists.
+`.github/workflows/sync-releases.yml` runs every 6 hours (and on manual dispatch): it checks GitHub releases of SlothClash, ClashFest, and SwissKnife-for-MS-Graph via `scripts/sync-releases.ts`, creates a post for each new release (refreshing `src/content/stats.json` along the way), commits, and triggers the Pages deploy. Without a new release nothing is committed, except once a week, when the stats are refreshed anyway (this also stops GitHub from switching the schedule off after 60 quiet days). If the stats request fails, the posts still go out. To refresh the numbers by hand: `pnpm tsx scripts/sync-releases.ts --stats`. Manually written posts are never touched — a release is skipped if a post folder with its slug already exists.
+
+## Languages
+
+English is the default, Russian lives under `/ru/` and Chinese under `/zh/`. Posts are English only.
+
+- Texts: `src/i18n/en.ts`, `ru.ts`, `zh.ts`. A key missing in one language fails `pnpm check`.
+- English project texts stay in `src/content/projects`; their translations are `projectText` in `ru.ts` and `zh.ts`. If you add a feature or a screenshot, add its translation too, or the build stops with a message that says which one is missing.
+- Translated pages: `src/pages/[...locale]/` (home, projects, `/start`, `/desync`).
 
 ## Production build
 
@@ -62,7 +70,7 @@ The custom domain `nemux.dev` is set in the same place; its DNS lives in Cloudfl
 
 ## Configuration
 
-- Site identity, nav, skills: `src/config.ts`
+- Site identity and nav: `src/config.ts`
 - Purple accent theme: `src/styles/nemux-theme.css`
 - Site address: `SITE.website` and `SITE.base` in `src/config.ts`
 

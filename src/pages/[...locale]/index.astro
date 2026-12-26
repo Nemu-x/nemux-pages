@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets'
+import { localePath, localeStaticPaths, LOCALE_INFO, useTranslations } from '~/i18n'
 import { GITHUB_CONFIG, POSTS_CONFIG, SITE, SOCIAL_LINKS } from '~/config.ts'
 import Layout from '~/layouts/Layout.astro'
 import SectionDivider from '~/components/base/SectionDivider.astro'
@@ -8,51 +8,52 @@ import SocialLink from '~/components/base/SocialLink.astro'
 import LanguageBar from '~/components/projects/LanguageBar.astro'
 import ProjectCard from '~/components/projects/ProjectCard.astro'
 import ReleaseRow from '~/components/projects/ReleaseRow.astro'
+import SlothIcon from '~/components/projects/SlothIcon.astro'
 import { getAllPosts, getAllProjects } from '~/lib/data'
 import { MORE_PROJECTS, UPSTREAM } from '~/lib/showcase'
 import { compactNumber, getMergedPullRequests, getRepoStats, getTotals } from '~/lib/stats'
 import { withBase } from '~/lib/utils'
 
+export const getStaticPaths = localeStaticPaths
+
+const { locale } = Astro.props
+const t = useTranslations(locale)
 const { ENABLED, GITHUB_USERNAME, TOOLTIP_ENABLED } = GITHUB_CONFIG
 
 const projects = await getAllProjects()
 const posts = await getAllPosts()
 const latestPosts = posts.slice(0, POSTS_CONFIG.homePageConfig.size)
 const totals = getTotals()
-const mergedPullRequests = UPSTREAM.reduce((sum, { repo }) => sum + getMergedPullRequests(repo), 0)
+const mergedPullRequests = UPSTREAM.reduce((sum, repo) => sum + getMergedPullRequests(repo), 0)
 
 const facts = [
-  { value: `${compactNumber(totals.downloads)}+`, label: 'downloads' },
-  { value: totals.stars, label: 'GitHub stars' },
-  { value: posts.filter((post) => post.data.tags?.includes('release')).length, label: 'releases since June 2026' },
-  { value: mergedPullRequests, label: 'PRs merged upstream' },
+  { value: `${compactNumber(totals.downloads)}+`, label: t.home.facts.downloads },
+  { value: totals.stars, label: t.home.facts.stars },
+  { value: posts.filter((post) => post.data.tags?.includes('release')).length, label: t.home.facts.releases },
+  { value: mergedPullRequests, label: t.home.facts.merged },
 ]
 const tilt = ['-rotate-6', 'rotate-3 -translate-y-3', 'rotate-6']
 ---
 
-<Layout title="Open-source apps by Nemu-x" description={SITE.description}>
+<Layout title={t.home.title} description={t.home.description}>
   <div class="relative z-[1]">
     <div class="px-6 py-10 sm:px-8 sm:py-14">
       <div class="flex flex-col-reverse gap-8 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 class="text-5xl sm:text-6xl tracking-tight">{SITE.title}</h1>
           <p class="mt-4 max-w-sm text-lg sm:text-xl text-muted-foreground text-pretty">
-            Open-source apps for private networking and IT admin work, built by Nemu-x.
+            {t.home.lead}
           </p>
+          <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <a href={localePath('/start', locale)} class="accent-button">{t.home.start}</a>
+            <a href={localePath('/desync', locale)} class="project-link">{t.home.desync}</a>
+          </div>
         </div>
         <div class="flex shrink-0 -space-x-5">
           {
             projects.map(({ id, data }, i) => (
-              <a href={withBase(`/projects/${id}`)} class:list={['transition-transform duration-300 hover:z-10 hover:scale-110', tilt[i]]}>
-                <Image
-                  src={data.icon}
-                  alt={data.name}
-                  width={104}
-                  height={104}
-                  densities={[1, 2]}
-                  class="size-20 sm:size-26 rounded-3xl"
-                  loading="eager"
-                />
+              <a href={localePath(`/projects/${id}`, locale)} class:list={['transition-transform duration-300 hover:z-10 hover:scale-110', tilt[i]]}>
+                <SlothIcon {id} icon={data.icon} alt={data.name} size={104} class="size-20 sm:size-26 rounded-3xl" />
               </a>
             ))
           }
@@ -73,7 +74,7 @@ const tilt = ['-rotate-6', 'rotate-3 -translate-y-3', 'rotate-6']
       </div>
     </div>
 
-    <h2 class="sr-only">Projects</h2>
+    <h2 class="sr-only">{t.projects.title}</h2>
     {
       projects.map((project) => (
         <>
@@ -86,25 +87,26 @@ const tilt = ['-rotate-6', 'rotate-3 -translate-y-3', 'rotate-6']
     <SectionDivider />
     <div class="py-8 pb-10 px-6 sm:px-8">
       <div class="mb-3 flex items-baseline justify-between gap-4">
-        <h2 class="text-2xl sm:text-3xl tracking-tight">Latest</h2>
-        <a href={withBase('/posts')} class="text-sm text-accent-link hover:underline">All posts</a>
+        <h2 class="text-2xl sm:text-3xl tracking-tight">{t.home.latest}</h2>
+        <a href={withBase('/posts')} class="text-sm text-accent-link hover:underline">{t.home.allPosts}</a>
       </div>
+      {t.home.postsNote && <p class="mb-2 text-sm text-muted-foreground">{t.home.postsNote}</p>}
       {latestPosts.map((post) => <ReleaseRow {post} icon={projects.find(({ id }) => post.data.tags?.includes(id))?.data.icon} />)}
     </div>
 
     <SectionDivider />
     <div class="py-8 pb-10 px-6 sm:px-8">
-      <h2 class="mb-3 text-2xl sm:text-3xl tracking-tight">Smaller things</h2>
+      <h2 class="mb-3 text-2xl sm:text-3xl tracking-tight">{t.home.more}</h2>
       {
-        MORE_PROJECTS.map(({ name, kind, description, url, githubUrl, icon }) => (
+        MORE_PROJECTS.map(({ id, name, url, githubUrl, icon }) => (
           <a href={url} target="_blank" rel="noopener noreferrer" class="group flex gap-4 border-b border-border/60 py-5 last:border-none">
             <span class:list={['mt-0.5 size-6 shrink-0 text-accent-link', icon]} aria-hidden="true" />
             <span class="min-w-0 grow">
               <span class="flex flex-wrap items-baseline justify-between gap-x-4">
                 <span class="font-semibold transition-colors group-hover:text-accent-link">{name}</span>
-                <span class="text-xs text-muted-foreground">{kind}</span>
+                <span class="text-xs text-muted-foreground">{t.more[id].kind}</span>
               </span>
-              <span class="mt-0.5 mb-3 block text-sm text-muted-foreground">{description}</span>
+              <span class="mt-0.5 mb-3 block text-sm text-muted-foreground">{t.more[id].text}</span>
               <LanguageBar languages={getRepoStats(githubUrl).languages} />
             </span>
           </a>
@@ -114,16 +116,16 @@ const tilt = ['-rotate-6', 'rotate-3 -translate-y-3', 'rotate-6']
 
     <SectionDivider />
     <div class="py-8 pb-10 px-6 sm:px-8">
-      <h2 class="text-2xl sm:text-3xl tracking-tight">Languages</h2>
-      <p class="mb-6 mt-1 text-muted-foreground">All the code above, measured by GitHub.</p>
+      <h2 class="text-2xl sm:text-3xl tracking-tight">{t.home.languages}</h2>
+      <p class="mb-6 mt-1 text-muted-foreground">{t.home.languagesLead}</p>
       <LanguageBar languages={totals.languages} size="lg" />
     </div>
 
     <SectionDivider />
     <div class="py-8 pb-10 px-6 sm:px-8">
-      <h2 class="mb-3 text-2xl sm:text-3xl tracking-tight">Work on other projects</h2>
+      <h2 class="mb-3 text-2xl sm:text-3xl tracking-tight">{t.home.upstream}</h2>
       {
-        UPSTREAM.map(({ repo, text }) => (
+        UPSTREAM.map((repo) => (
           <a
             href={`https://github.com/${repo}/pulls?q=is%3Apr+is%3Amerged+author%3A${GITHUB_USERNAME}`}
             target="_blank"
@@ -132,9 +134,9 @@ const tilt = ['-rotate-6', 'rotate-3 -translate-y-3', 'rotate-6']
           >
             <span>
               <span class="font-semibold transition-colors group-hover:text-accent-link">{repo}</span>
-              <span class="block text-sm text-muted-foreground">{text}</span>
+              <span class="block text-sm text-muted-foreground">{t.upstream[repo]}</span>
             </span>
-            <span class="shrink-0 text-sm text-muted-foreground tabular-nums">{getMergedPullRequests(repo)} merged PRs</span>
+            <span class="shrink-0 text-sm text-muted-foreground tabular-nums">{getMergedPullRequests(repo)} {t.home.mergedPrs}</span>
           </a>
         ))
       }
@@ -145,8 +147,8 @@ const tilt = ['-rotate-6', 'rotate-3 -translate-y-3', 'rotate-6']
         <>
           <SectionDivider />
           <div class="py-8 px-6 sm:px-8">
-            <h2 class="mb-3 text-2xl sm:text-3xl tracking-tight">A year on GitHub</h2>
-            <GithubContributions username={GITHUB_USERNAME} tooltipEnabled={TOOLTIP_ENABLED} client:visible transition:animate="none" />
+            <h2 class="mb-3 text-2xl sm:text-3xl tracking-tight">{t.home.year}</h2>
+            <GithubContributions username={GITHUB_USERNAME} tooltipEnabled={TOOLTIP_ENABLED} lang={LOCALE_INFO[locale].lang} labels={t.home.contributions} client:visible transition:animate="none" />
           </div>
         </>
       )

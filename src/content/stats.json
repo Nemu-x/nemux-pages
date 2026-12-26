@@ -2,7 +2,7 @@
   "repos": {
     "Nemu-x/SlothClash": {
       "stars": 424,
-      "downloads": 11841,
+      "downloads": 11844,
       "languages": {
         "Go": 1940983,
         "TypeScript": 967696,
@@ -14,11 +14,73 @@
         "NSIS": 15305,
         "PowerShell": 1767,
         "HTML": 288
-      }
+      },
+      "releases": [
+        {
+          "tag": "v1.0.0",
+          "date": "2026-12-18",
+          "downloads": 389
+        },
+        {
+          "tag": "v0.12.0",
+          "date": "2026-12-13",
+          "downloads": 475
+        },
+        {
+          "tag": "v0.11.0",
+          "date": "2026-11-19",
+          "downloads": 1049
+        },
+        {
+          "tag": "v0.10.1",
+          "date": "2026-11-14",
+          "downloads": 542
+        },
+        {
+          "tag": "v0.10.0",
+          "date": "2026-10-31",
+          "downloads": 1713
+        },
+        {
+          "tag": "v0.9.4",
+          "date": "2026-10-01",
+          "downloads": 523
+        },
+        {
+          "tag": "v0.9.3",
+          "date": "2026-09-20",
+          "downloads": 294
+        },
+        {
+          "tag": "v0.9.2",
+          "date": "2026-09-03",
+          "downloads": 351
+        },
+        {
+          "tag": "v0.9.1",
+          "date": "2026-08-08",
+          "downloads": 742
+        },
+        {
+          "tag": "v0.9.0",
+          "date": "2026-08-08",
+          "downloads": 78
+        },
+        {
+          "tag": "v0.8.1",
+          "date": "2026-07-29",
+          "downloads": 2629
+        },
+        {
+          "tag": "v0.8.0",
+          "date": "2026-07-19",
+          "downloads": 236
+        }
+      ]
     },
     "Nemu-x/ClashFest": {
       "stars": 269,
-      "downloads": 32325,
+      "downloads": 32326,
       "languages": {
         "Kotlin": 2868202,
         "Go": 418125,
@@ -26,11 +88,73 @@
         "Python": 14767,
         "CMake": 5800,
         "Java": 161
-      }
+      },
+      "releases": [
+        {
+          "tag": "v1.5.1",
+          "date": "2026-12-19",
+          "downloads": 1130
+        },
+        {
+          "tag": "v1.5.0",
+          "date": "2026-12-13",
+          "downloads": 1001
+        },
+        {
+          "tag": "v1.4.2",
+          "date": "2026-11-19",
+          "downloads": 2648
+        },
+        {
+          "tag": "v1.4.1",
+          "date": "2026-11-14",
+          "downloads": 1193
+        },
+        {
+          "tag": "v1.4.0",
+          "date": "2026-11-14",
+          "downloads": 97
+        },
+        {
+          "tag": "v1.3.0",
+          "date": "2026-10-23",
+          "downloads": 3270
+        },
+        {
+          "tag": "v1.2.2",
+          "date": "2026-10-06",
+          "downloads": 2755
+        },
+        {
+          "tag": "v1.2.1",
+          "date": "2026-10-02",
+          "downloads": 1073
+        },
+        {
+          "tag": "v1.2.0",
+          "date": "2026-10-02",
+          "downloads": 91
+        },
+        {
+          "tag": "v1.1.0",
+          "date": "2026-09-14",
+          "downloads": 2459
+        },
+        {
+          "tag": "v1.0.0",
+          "date": "2026-08-19",
+          "downloads": 2752
+        },
+        {
+          "tag": "v0.10.2",
+          "date": "2026-07-24",
+          "downloads": 3095
+        }
+      ]
     },
     "Nemu-x/SwissKnife-for-MS-Graph": {
       "stars": 6,
-      "downloads": 1022,
+      "downloads": 1024,
       "languages": {
         "Go": 1231747,
         "TypeScript": 855878,
@@ -41,21 +165,101 @@
         "CSS": 2860,
         "Ruby": 2228,
         "HTML": 285
-      }
+      },
+      "releases": [
+        {
+          "tag": "v2.0.0",
+          "date": "2026-10-11",
+          "downloads": 801
+        },
+        {
+          "tag": "v1.1.0",
+          "date": "2026-10-01",
+          "downloads": 39
+        },
+        {
+          "tag": "v1.0.0",
+          "date": "2026-07-28",
+          "downloads": 72
+        },
+        {
+          "tag": "v0.9.0",
+          "date": "2026-07-25",
+          "downloads": 29
+        },
+        {
+          "tag": "v0.8.0",
+          "date": "2026-07-24",
+          "downloads": 27
+        },
+        {
+          "tag": "v0.7.0",
+          "date": "2026-07-15",
+          "downloads": 24
+        },
+        {
+          "tag": "v0.6.0",
+          "date": "2026-07-15",
+          "downloads": 16
+        },
+        {
+          "tag": "0.5",
+          "date": "2025-12-16",
+          "downloads": 7
+        },
+        {
+          "tag": "0.1",
+          "date": "2025-12-11",
+          "downloads": 5
+        },
+        {
+          "tag": "0.1a",
+          "date": "2025-12-11",
+          "downloads": 4
+        }
+      ]
     },
     "Nemu-x/desync": {
       "stars": 2,
       "downloads": 185,
       "languages": {
         "Go": 678565
-      }
+      },
+      "releases": [
+        {
+          "tag": "v0.3.1",
+          "date": "2026-12-25",
+          "downloads": 15
+        },
+        {
+          "tag": "v0.3.0",
+          "date": "2026-12-24",
+          "downloads": 17
+        },
+        {
+          "tag": "v0.2.1",
+          "date": "2026-10-31",
+          "downloads": 108
+        },
+        {
+          "tag": "v0.2.0",
+          "date": "2026-10-29",
+          "downloads": 16
+        },
+        {
+          "tag": "v0.1.0",
+          "date": "2026-10-29",
+          "downloads": 29
+        }
+      ]
     },
     "Nemu-x/clash-companion": {
       "stars": 0,
       "downloads": 0,
       "languages": {
         "Go": 203272
-      }
+      },
+      "releases": []
     },
     "Nemu-x/nemux-ledger": {
       "stars": 0,
@@ -63,7 +267,64 @@
       "languages": {
         "Lua": 720922,
         "JavaScript": 1508
-      }
+      },
+      "releases": [
+        {
+          "tag": "v0.10.1",
+          "date": "2026-12-15",
+          "downloads": 58
+        },
+        {
+          "tag": "v0.10.0",
+          "date": "2026-12-11",
+          "downloads": 37
+        },
+        {
+          "tag": "v0.9.2",
+          "date": "2026-12-08",
+          "downloads": 37
+        },
+        {
+          "tag": "v0.9.1",
+          "date": "2026-12-04",
+          "downloads": 41
+        },
+        {
+          "tag": "v0.9.0",
+          "date": "2026-12-04",
+          "downloads": 32
+        },
+        {
+          "tag": "v0.8.0",
+          "date": "2026-11-28",
+          "downloads": 177
+        },
+        {
+          "tag": "v0.7.0",
+          "date": "2026-11-28",
+          "downloads": 38
+        },
+        {
+          "tag": "v0.6.2",
+          "date": "2026-11-28",
+          "downloads": 47
+        },
+        {
+          "tag": "v0.6.1",
+          "date": "2026-11-28",
+          "downloads": 11
+        },
+        {
+          "tag": "v0.6.0",
+          "date": "2026-11-27",
+          "downloads": 26
+        },
+        {
+          "tag": "v0.5.1",
+          "date": "2026-11-13",
+          "downloads": 26
+        }
+      ]
     }
   },
   "mergedPullRequests": {

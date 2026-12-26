@@ -1,0 +1,102 @@
+---
+import Layout from '~/layouts/Layout.astro'
+import SectionDivider from '~/components/base/SectionDivider.astro'
+import DesyncDemo from '~/components/DesyncDemo.astro'
+import DownloadButton from '~/components/projects/DownloadButton.astro'
+import SlothIcon from '~/components/projects/SlothIcon.astro'
+import { localePath, localeStaticPaths, rich, useTranslations } from '~/i18n'
+import { wikiPage } from '~/i18n/project'
+import { getAllProjects } from '~/lib/data'
+
+export const getStaticPaths = localeStaticPaths
+
+const { locale } = Astro.props
+const t = useTranslations(locale).desync
+const projects = (await getAllProjects()).filter(({ id }) => id in t.apps)
+const sloth = projects.find(({ id }) => id === 'slothclash')!
+---
+
+<Layout title={`${t.pageTitle}: ${t.title}`} description={t.description}>
+  <div class="relative z-[1]">
+    <div class="px-6 sm:px-8 py-8 pb-10 sm:pt-12">
+      <p class="text-sm font-semibold text-accent-link">{t.pageTitle}</p>
+      <h1 class="mt-2 text-4xl sm:text-5xl tracking-tight text-balance">{t.title}</h1>
+      <p class="mt-4 max-w-xl text-lg text-muted-foreground text-pretty">{t.lead}</p>
+      <p class="mt-4 text-sm text-muted-foreground">{t.experimental}</p>
+      <a href="#get" class="accent-button mt-6">{t.get}</a>
+    </div>
+
+    <SectionDivider />
+    <div class="px-6 sm:px-8 py-8">
+      <DesyncDemo />
+    </div>
+
+    <SectionDivider />
+    <div class="px-6 sm:px-8 py-8 pb-10">
+      <h2 class="text-2xl sm:text-3xl tracking-tight">{t.how}</h2>
+      <dl class="mt-6 grid gap-6">
+        {
+          t.points.map(({ title, text }) => (
+            <div>
+              <dt class="font-semibold">{title}</dt>
+              <dd class="mt-1 text-muted-foreground text-pretty">{text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+
+    <SectionDivider />
+    <div class="px-6 sm:px-8 py-8 pb-10">
+      <h2 class="text-2xl sm:text-3xl tracking-tight">{t.limits}</h2>
+      <ul class="mt-5 grid gap-3 text-muted-foreground">
+        {
+          t.limitPoints.map((point) => (
+            <li class="flex gap-3">
+              <span class="icon-[mdi--minus] mt-1 size-4 shrink-0" aria-hidden="true" />
+              {point}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <SectionDivider />
+    <div id="get" class="scroll-mt-8 px-6 sm:px-8 py-8 pb-10">
+      <h2 class="text-2xl sm:text-3xl tracking-tight">{t.get}</h2>
+      <div class="mt-6 grid gap-10">
+        {
+          projects.map((project) => (
+            <div class="group flex gap-5" data-project={project.id}>
+              <SlothIcon id={project.id} icon={project.data.icon} size={64} class="size-14 sm:size-16 self-start rounded-2xl" />
+              <div>
+                <h3 class="text-xl tracking-tight">
+                  <a href={localePath(`/projects/${project.id}`, locale)} class="hover:text-accent-link transition-colors">
+                    {project.data.name}
+                  </a>
+                  <span class="ml-1 font-sans text-sm text-muted-foreground">{project.data.platforms.join(', ')}</span>
+                </h3>
+                <p class="mt-1 mb-4 text-muted-foreground text-pretty" set:html={rich(t.apps[project.id])} />
+                <DownloadButton {project} />
+              </div>
+            </div>
+          ))
+        }
+      </div>
+      <a href={wikiPage(sloth, 'Desync', locale)} target="_blank" rel="noopener noreferrer" class="project-link mt-8">
+        <span class="icon-[mdi--book-open-variant-outline] size-4" aria-hidden="true"></span>{t.more}
+      </a>
+    </div>
+
+    <SectionDivider />
+    <div class="px-6 sm:px-8 py-8 pb-10">
+      <h2 class="text-2xl sm:text-3xl tracking-tight">{t.library}</h2>
+      <p class="mt-2 text-muted-foreground text-pretty">
+        {t.libraryText}
+        <a href="https://github.com/Nemu-x/desync" target="_blank" rel="noopener noreferrer" class="text-accent-link hover:underline">
+          {t.libraryLink}
+        </a>
+      </p>
+    </div>
+  </div>
+</Layout>

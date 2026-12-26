@@ -1,9 +1,12 @@
 ---
-import { FOOTER_LINKS, SITE } from '~/config'
+import { FOOTER_LINKS, FOOTER_PAGES, SITE } from '~/config'
+import { getLocale, isTranslated, localize, useTranslations } from '~/i18n'
 import SectionDivider from '~/components/base/SectionDivider.astro'
 import ThemeToggle from '~/components/theme/ThemeToggle'
 import FooterLink from '~/components/base/FooterLink.astro'
 
+const locale = getLocale(Astro.url)
+const { nav } = useTranslations(locale)
 const START_YEAR = 2026
 const currentYear = new Date().getFullYear()
 const yearDisplay = currentYear > START_YEAR ? `${START_YEAR} - ${currentYear}` : `${START_YEAR}`
@@ -16,11 +19,12 @@ const yearDisplay = currentYear > START_YEAR ? `${START_YEAR} - ${currentYear}` 
       <div
         class="flex flex-wrap gap-x-3 sm:gap-x-6 gap-y-1 text-sm font-medium text-muted-foreground pb-4 px-6 sm:px-8 border-b border-border/50"
       >
+        {FOOTER_PAGES.map(({ key, url }) => <FooterLink href={isTranslated(url) ? localize(url, locale) : url}>{nav[key]}</FooterLink>)}
         {FOOTER_LINKS.map((link) => <FooterLink href={link.url}>{link.name}</FooterLink>)}
       </div>
       <div class="text-sm text-muted-foreground px-6 sm:px-8 py-4">
         <div class="items-center flex flex-wrap gap-4 font-medium">
-          <div>© {yearDisplay} crafted by {SITE.author}.</div>
+          <div>© {yearDisplay} {SITE.author}</div>
           <div class="grow"></div>
           <div class="flex gap-2 items-center" transition:persist="footer-theme-toggle">
             <a

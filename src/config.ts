@@ -1,4 +1,4 @@
-import type { AnalyticsConfig, CommentConfig, GithubConfig, Link, PostConfig, ProjectConfig, Site, SocialLink, TagsConfig } from '~/types'
+import type { AnalyticsConfig, CommentConfig, GithubConfig, Link, PostConfig, Site, SocialLink, TagsConfig } from '~/types'
 
 const SIGNAL_URL = 'https://signal.me/#eu/c3YCfUJcPYiBxGtZS9qHYkgGc97Dv19zGn5pUTJ_spA0rE1c1lJCpbwPBBXvnb6-'
 
@@ -16,17 +16,23 @@ export const SITE: Site = {
   themeAnimation: true,
 }
 
-export const HEADER_LINKS: Link[] = [
-  { name: 'Projects', url: '/projects' },
-  { name: 'Posts', url: '/posts' },
-  { name: 'GitHub', url: 'https://github.com/Nemu-x' },
-]
+/** Internal links; the names are keys of `nav` in src/i18n. */
+export const HEADER_LINKS = [
+  { key: 'projects', url: '/projects' },
+  { key: 'desync', url: '/desync' },
+  { key: 'posts', url: '/posts' },
+] as const
+
+export const FOOTER_PAGES = [
+  { key: 'home', url: '/' },
+  { key: 'start', url: '/start' },
+  { key: 'projects', url: '/projects' },
+  { key: 'desync', url: '/desync' },
+  { key: 'posts', url: '/posts' },
+  { key: 'tags', url: '/tags' },
+] as const
 
 export const FOOTER_LINKS: Link[] = [
-  { name: 'Home', url: '/' },
-  { name: 'Posts', url: '/posts' },
-  { name: 'Projects', url: '/projects' },
-  { name: 'Tags', url: '/tags' },
   { name: 'RSS', url: '/rss.xml' },
   { name: 'Telegram', url: TELEGRAM_URL },
   { name: 'Signal', url: SIGNAL_URL },
@@ -109,12 +115,6 @@ export const TAGS_CONFIG: TagsConfig = {
   title: 'Tags',
   description: 'All post tags',
   introduce: 'Filter posts by topic — releases, dev notes, and more.',
-}
-
-export const PROJECTS_CONFIG: ProjectConfig = {
-  title: 'Projects',
-  description: 'Open-source projects by Nemu-x',
-  introduce: 'Free, open-source, and actively maintained.',
 }
 
 export const ANALYTICS_CONFIG: AnalyticsConfig = {

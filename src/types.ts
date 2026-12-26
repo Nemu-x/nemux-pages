@@ -141,18 +141,6 @@ export type SocialLink = {
   count?: number
 }
 
-/**
- * 项目配置接口 / Project configuration interface
- * @property {string} title - 项目标题 / Project title
- * @property {string} description - 项目描述 / Project description
- * @property {string} introduce - 项目介绍 / Project introduce
- */
-export interface ProjectConfig {
-  title: string
-  description: string
-  introduce: string
-}
-
 // 项目图标类型 / Project icon type
 export type IconType = 'icon' | 'image'
 

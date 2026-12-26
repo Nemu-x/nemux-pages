@@ -26,5 +26,11 @@ export default defineConfig({
     remarkPlugins,
     rehypePlugins,
   },
-  integrations: [expressiveCode(), mdx(), react(), sitemap(), robotsTxt()],
+  integrations: [
+    expressiveCode(),
+    mdx(),
+    react(),
+    sitemap({ i18n: { defaultLocale: 'en', locales: { en: 'en', ru: 'ru', zh: 'zh-CN' } } }),
+    robotsTxt(),
+  ],
 })

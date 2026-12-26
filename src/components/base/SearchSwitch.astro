@@ -41,6 +41,21 @@
   const searchResults = document.getElementById('search-results')
   const exactToggle = document.getElementById('search-exact') as HTMLButtonElement | null
 
+  // The panel persists across pages, so its texts follow the language of the current one.
+  const TEXTS: Record<string, { search: string; exact: string; hint: string; empty: string }> = {
+    en: { search: 'Search', exact: 'Exact', hint: 'Type to search', empty: 'No results found' },
+    ru: { search: 'Поиск по постам', exact: 'Точно', hint: 'Введите запрос (посты на английском)', empty: 'Ничего не найдено' },
+    zh: { search: '搜索文章', exact: '精确', hint: '输入以搜索（文章为英文）', empty: '没有找到结果' },
+  }
+  const texts = () => TEXTS[document.documentElement.lang.slice(0, 2)] ?? TEXTS.en
+  document.addEventListener('astro:page-load', () => {
+    const { search, exact } = texts()
+    searchInput.placeholder = search
+    searchSwitch?.setAttribute('aria-label', search)
+    searchSwitch?.setAttribute('title', `${search} (Ctrl+K)`)
+    if (exactToggle) exactToggle.textContent = exact
+  })
+
   // 并发控制：用于丢弃过期的搜索结果
   let searchReqId = 0
 
@@ -133,7 +148,7 @@
       tip.innerHTML = `
         <div class="flex items-center justify-center gap-2 select-none">
           <span class="icon-[material-symbols--keyboard] size-5 text-muted-foreground"></span>
-          <span class="text-muted-foreground">Type to search</span>
+          <span class="text-muted-foreground">${texts().hint}</span>
         </div>
       `
       searchResults?.appendChild(tip)
@@ -153,7 +168,7 @@
         noResults.innerHTML = `
           <div class="flex items-center justify-center gap-2 select-none">
             <span class="icon-[material-symbols--help-outline] size-5 text-muted-foreground"></span>
-            <span class="text-muted-foreground">No results found</span>
+            <span class="text-muted-foreground">${texts().empty}</span>
           </div>
         `
         searchResults?.appendChild(noResults)
