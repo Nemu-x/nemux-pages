@@ -2,6 +2,7 @@
 
 @layer base {
   :root {
+    --nemux-on-accent: 0 0% 100%;
     --nemux-accent: 263 65% 50%;
     --nemux-accent-hover: 263 65% 42%;
     --nemux-link: 263 65% 46%;
@@ -35,7 +36,58 @@
   }
 }
 
+/* Each project page and card uses the colors of the app itself. */
+@layer base {
+  [data-project] {
+    /* resolve the theme color again with the project's own value */
+    --color-accent-link: hsl(var(--nemux-link));
+  }
+
+  [data-project='slothclash'] {
+    --nemux-on-accent: 36 30% 10%;
+    --nemux-accent: 38 50% 60%;
+    --nemux-accent-hover: 38 58% 68%;
+    --nemux-link: 36 65% 30%;
+  }
+
+  [data-project='clashfest'] {
+    --nemux-on-accent: 338 60% 14%;
+    --nemux-accent: 342 90% 80%;
+    --nemux-accent-hover: 342 95% 86%;
+    --nemux-link: 338 70% 38%;
+  }
+
+  .dark [data-project='slothclash'] {
+    --nemux-link: 38 62% 68%;
+  }
+
+  .dark [data-project='clashfest'] {
+    --nemux-link: 342 90% 82%;
+  }
+}
+
 @layer components {
+  .project-glow {
+    background-image: radial-gradient(ellipse 80% 70% at 50% 110%, hsl(var(--nemux-accent) / 0.16), transparent);
+  }
+
+  .project-link,
+  .project-stat {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 0.875rem;
+    color: hsl(var(--muted-foreground));
+  }
+
+  .project-link {
+    transition: color 0.15s ease;
+  }
+
+  .project-link:hover {
+    color: hsl(var(--nemux-link));
+  }
+
   .accent-button {
     display: inline-flex;
     align-items: center;
@@ -45,7 +97,7 @@
     padding: 0.5rem 0.875rem;
     font-size: 0.875rem;
     font-weight: 600;
-    color: white;
+    color: hsl(var(--nemux-on-accent));
     transition: background-color 0.15s ease;
   }
 

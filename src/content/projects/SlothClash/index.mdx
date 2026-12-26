@@ -7,6 +7,50 @@ order: 1
 githubUrl: 'https://github.com/Nemu-x/SlothClash'
 website: 'https://nemu-x.github.io/SlothClash/'
 icon: '../../../assets/projects/slothclash.webp'
-star: 424
-fork: 11
+downloads:
+  - os: 'Windows'
+    files:
+      - { label: 'Installer x64', file: 'SlothClash-windows-amd64-installer.exe', detect: 'windows' }
+      - { label: 'Installer ARM64', file: 'SlothClash-windows-arm64-installer.exe', detect: 'windows-arm' }
+  - os: 'macOS'
+    files:
+      - { label: 'Apple Silicon', file: 'SlothClash-macOS-arm64.dmg', detect: 'macos' }
+      - { label: 'Intel', file: 'SlothClash-macOS-x64.dmg' }
+  - os: 'Linux'
+    files:
+      - { label: 'AppImage x64', file: 'SlothClash-x86_64.AppImage', detect: 'linux' }
+      - { label: 'deb x64', file: 'sloth-clash-linux-amd64.deb' }
+      - { label: 'rpm x64', file: 'sloth-clash-linux-amd64.rpm' }
+      - { label: 'Arch x64', file: 'sloth-clash-linux-amd64.pkg.tar.zst' }
+      - { label: 'tar.gz x64', file: 'sloth-clash-linux-amd64.tar.gz' }
+      - { label: 'AppImage ARM64', file: 'SlothClash-aarch64.AppImage' }
+      - { label: 'deb ARM64', file: 'sloth-clash-linux-arm64.deb' }
+      - { label: 'rpm ARM64', file: 'sloth-clash-linux-arm64.rpm' }
+      - { label: 'Arch ARM64', file: 'sloth-clash-linux-arm64.pkg.tar.zst' }
+      - { label: 'tar.gz ARM64', file: 'sloth-clash-linux-arm64.tar.gz' }
+install:
+  - { label: 'Arch Linux (AUR)', command: 'yay -S sloth-clash-bin' }
+features:
+  - title: 'Proxy or TUN in one click'
+    text: "Switch traffic modes from Home and see connection health live."
+  - title: 'Rules without the YAML'
+    text: "A visual rule editor, with raw YAML when you want it."
+  - title: 'See every connection'
+    text: "Live traffic per process, the rule it matched, and a list of what failed."
+  - title: 'Updates you can trust'
+    text: "In-app updates are signature-checked and refuse to install if anything is off."
+screenshots:
+  - src: '../../../assets/projects/slothclash/home.webp'
+    alt: 'SlothClash home screen, connected, with live latency and speed'
+  - src: '../../../assets/projects/slothclash/proxies.webp'
+    alt: 'Proxy groups with latency and search'
+  - src: '../../../assets/projects/slothclash/profiles.webp'
+    alt: 'Imported subscriptions with usage'
+  - src: '../../../assets/projects/slothclash/rules.webp'
+    alt: 'Routing table with type and policy filters'
+links:
+  - { label: 'Wiki', url: 'https://github.com/Nemu-x/SlothClash/wiki' }
+  - { label: 'apt and dnf repositories', url: 'https://nemu-x.github.io/SlothClash/' }
+  - { label: 'Privacy policy', url: 'https://github.com/Nemu-x/SlothClash/blob/HEAD/docs/PRIVACY.md' }
+  - { label: 'Report a bug', url: 'https://github.com/Nemu-x/SlothClash/issues' }
 ---

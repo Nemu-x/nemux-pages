@@ -1,18 +1,6 @@
-import type {
-  AnalyticsConfig,
-  CommentConfig,
-  GithubConfig,
-  Link,
-  PostConfig,
-  ProjectConfig,
-  Site,
-  SkillsShowcaseConfig,
-  SocialLink,
-  TagsConfig,
-} from '~/types'
+import type { AnalyticsConfig, CommentConfig, GithubConfig, Link, PostConfig, ProjectConfig, Site, SocialLink, TagsConfig } from '~/types'
 
-const SIGNAL_URL =
-  'https://signal.me/#eu/c3YCfUJcPYiBxGtZS9qHYkgGc97Dv19zGn5pUTJ_spA0rE1c1lJCpbwPBBXvnb6-'
+const SIGNAL_URL = 'https://signal.me/#eu/c3YCfUJcPYiBxGtZS9qHYkgGc97Dv19zGn5pUTJ_spA0rE1c1lJCpbwPBBXvnb6-'
 
 const TELEGRAM_URL = 'https://t.me/nemux_dev'
 
@@ -61,30 +49,6 @@ export const SOCIAL_LINKS: SocialLink[] = [
     icon: 'icon-[simple-icons--signal]',
   },
 ]
-
-export const SKILLSSHOWCASE_CONFIG: SkillsShowcaseConfig = {
-  SKILLS_ENABLED: true,
-  SKILLS_DATA: [
-    {
-      direction: 'left',
-      skills: [
-        { name: 'Go', icon: 'icon-[simple-icons--go]', url: 'https://go.dev/' },
-        { name: 'Kotlin', icon: 'icon-[skill-icons--kotlin-dark]', url: 'https://kotlinlang.org/' },
-        { name: 'Android', icon: 'icon-[skill-icons--androidstudio-dark]', url: 'https://developer.android.com/' },
-        { name: 'Linux', icon: 'icon-[skill-icons--ubuntu-dark]', url: 'https://ubuntu.com/' },
-      ],
-    },
-    {
-      direction: 'right',
-      skills: [
-        { name: 'Mihomo', icon: 'icon-[carbon--network-4]', url: 'https://github.com/MetaCubeX/mihomo' },
-        { name: 'Networking', icon: 'icon-[mdi--lan-connect]', url: 'https://en.wikipedia.org/wiki/Computer_network' },
-        { name: 'GitHub Actions', icon: 'icon-[skill-icons--githubactions-dark]', url: 'https://github.com/features/actions' },
-        { name: 'Rust', icon: 'icon-[skill-icons--rust]', url: 'https://www.rust-lang.org/' },
-      ],
-    },
-  ],
-}
 
 export const GITHUB_CONFIG: GithubConfig = {
   ENABLED: true,

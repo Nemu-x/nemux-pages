@@ -1,30 +1,74 @@
 ---
-import { GITHUB_CONFIG, POSTS_CONFIG, SITE, SKILLSSHOWCASE_CONFIG, SOCIAL_LINKS } from '~/config.ts'
+import { Image } from 'astro:assets'
+import { GITHUB_CONFIG, POSTS_CONFIG, SITE, SOCIAL_LINKS } from '~/config.ts'
 import Layout from '~/layouts/Layout.astro'
 import SectionDivider from '~/components/base/SectionDivider.astro'
 import GithubContributions from '~/components/base/GithubContributions.tsx'
 import SocialLink from '~/components/base/SocialLink.astro'
-import SkillsShowcase from '~/components/base/SkillsShowcase.astro'
+import LanguageBar from '~/components/projects/LanguageBar.astro'
 import ProjectCard from '~/components/projects/ProjectCard.astro'
 import ReleaseRow from '~/components/projects/ReleaseRow.astro'
-import { getAllProjects, getNumPosts } from '~/lib/data'
+import { getAllPosts, getAllProjects } from '~/lib/data'
+import { MORE_PROJECTS, UPSTREAM } from '~/lib/showcase'
+import { compactNumber, getMergedPullRequests, getRepoStats, getTotals } from '~/lib/stats'
 import { withBase } from '~/lib/utils'
 
 const { ENABLED, GITHUB_USERNAME, TOOLTIP_ENABLED } = GITHUB_CONFIG
-const { SKILLS_ENABLED, SKILLS_DATA } = SKILLSSHOWCASE_CONFIG
 
 const projects = await getAllProjects()
-const latestPosts = await getNumPosts(POSTS_CONFIG.homePageConfig.size)
+const posts = await getAllPosts()
+const latestPosts = posts.slice(0, POSTS_CONFIG.homePageConfig.size)
+const totals = getTotals()
+const mergedPullRequests = UPSTREAM.reduce((sum, { repo }) => sum + getMergedPullRequests(repo), 0)
+
+const facts = [
+  { value: `${compactNumber(totals.downloads)}+`, label: 'downloads' },
+  { value: totals.stars, label: 'GitHub stars' },
+  { value: posts.filter((post) => post.data.tags?.includes('release')).length, label: 'releases since June 2026' },
+  { value: mergedPullRequests, label: 'PRs merged upstream' },
+]
+const tilt = ['-rotate-6', 'rotate-3 -translate-y-3', 'rotate-6']
 ---
 
 <Layout title="Open-source apps by Nemu-x" description={SITE.description}>
   <div class="relative z-[1]">
-    <div class="py-10 sm:py-14 px-6 sm:px-8">
-      <h1 class="text-5xl sm:text-6xl tracking-tight">{SITE.title}</h1>
-      <p class="mt-4 max-w-xl text-lg sm:text-xl text-muted-foreground text-pretty">
-        Open-source apps for private networking and IT admin work, built by Nemu-x.
-      </p>
-      <div class="mt-7 flex gap-6">
+    <div class="px-6 py-10 sm:px-8 sm:py-14">
+      <div class="flex flex-col-reverse gap-8 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h1 class="text-5xl sm:text-6xl tracking-tight">{SITE.title}</h1>
+          <p class="mt-4 max-w-sm text-lg sm:text-xl text-muted-foreground text-pretty">
+            Open-source apps for private networking and IT admin work, built by Nemu-x.
+          </p>
+        </div>
+        <div class="flex shrink-0 -space-x-5">
+          {
+            projects.map(({ id, data }, i) => (
+              <a href={withBase(`/projects/${id}`)} class:list={['transition-transform duration-300 hover:z-10 hover:scale-110', tilt[i]]}>
+                <Image
+                  src={data.icon}
+                  alt={data.name}
+                  width={104}
+                  height={104}
+                  densities={[1, 2]}
+                  class="size-20 sm:size-26 rounded-3xl"
+                  loading="eager"
+                />
+              </a>
+            ))
+          }
+        </div>
+      </div>
+      <dl class="mt-10 grid grid-cols-2 gap-6 sm:grid-cols-4">
+        {
+          facts.map(({ value, label }) => (
+            <div class="flex flex-col-reverse justify-end">
+              <dt class="text-sm text-muted-foreground">{label}</dt>
+              <dd class="font-serif text-3xl tracking-tight tabular-nums">{value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <div class="mt-8 flex gap-6">
         {SOCIAL_LINKS.map((item) => <SocialLink href={item.url} icon={item.icon} aria-label={item.name} />)}
       </div>
     </div>
@@ -48,6 +92,54 @@ const latestPosts = await getNumPosts(POSTS_CONFIG.homePageConfig.size)
       {latestPosts.map((post) => <ReleaseRow {post} icon={projects.find(({ id }) => post.data.tags?.includes(id))?.data.icon} />)}
     </div>
 
+    <SectionDivider />
+    <div class="py-8 pb-10 px-6 sm:px-8">
+      <h2 class="mb-3 text-2xl sm:text-3xl tracking-tight">Smaller things</h2>
+      {
+        MORE_PROJECTS.map(({ name, kind, description, url, githubUrl, icon }) => (
+          <a href={url} target="_blank" rel="noopener noreferrer" class="group flex gap-4 border-b border-border/60 py-5 last:border-none">
+            <span class:list={['mt-0.5 size-6 shrink-0 text-accent-link', icon]} aria-hidden="true" />
+            <span class="min-w-0 grow">
+              <span class="flex flex-wrap items-baseline justify-between gap-x-4">
+                <span class="font-semibold transition-colors group-hover:text-accent-link">{name}</span>
+                <span class="text-xs text-muted-foreground">{kind}</span>
+              </span>
+              <span class="mt-0.5 mb-3 block text-sm text-muted-foreground">{description}</span>
+              <LanguageBar languages={getRepoStats(githubUrl).languages} />
+            </span>
+          </a>
+        ))
+      }
+    </div>
+
+    <SectionDivider />
+    <div class="py-8 pb-10 px-6 sm:px-8">
+      <h2 class="text-2xl sm:text-3xl tracking-tight">Languages</h2>
+      <p class="mb-6 mt-1 text-muted-foreground">All the code above, measured by GitHub.</p>
+      <LanguageBar languages={totals.languages} size="lg" />
+    </div>
+
+    <SectionDivider />
+    <div class="py-8 pb-10 px-6 sm:px-8">
+      <h2 class="mb-3 text-2xl sm:text-3xl tracking-tight">Work on other projects</h2>
+      {
+        UPSTREAM.map(({ repo, text }) => (
+          <a
+            href={`https://github.com/${repo}/pulls?q=is%3Apr+is%3Amerged+author%3A${GITHUB_USERNAME}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group flex items-baseline justify-between gap-6 border-b border-border/60 py-3.5 last:border-none"
+          >
+            <span>
+              <span class="font-semibold transition-colors group-hover:text-accent-link">{repo}</span>
+              <span class="block text-sm text-muted-foreground">{text}</span>
+            </span>
+            <span class="shrink-0 text-sm text-muted-foreground tabular-nums">{getMergedPullRequests(repo)} merged PRs</span>
+          </a>
+        ))
+      }
+    </div>
+
     {
       ENABLED && (
         <>
@@ -55,17 +147,6 @@ const latestPosts = await getNumPosts(POSTS_CONFIG.homePageConfig.size)
           <div class="py-8 px-6 sm:px-8">
             <h2 class="mb-3 text-2xl sm:text-3xl tracking-tight">A year on GitHub</h2>
             <GithubContributions username={GITHUB_USERNAME} tooltipEnabled={TOOLTIP_ENABLED} client:visible transition:animate="none" />
-          </div>
-        </>
-      )
-    }
-    {
-      SKILLS_ENABLED && SKILLS_DATA.length > 0 && (
-        <>
-          <SectionDivider />
-          <div class="py-8 px-6 sm:px-8">
-            <h2 class="text-2xl sm:text-3xl tracking-tight">Built with</h2>
-            <SkillsShowcase skillsData={SKILLS_DATA} />
           </div>
         </>
       )

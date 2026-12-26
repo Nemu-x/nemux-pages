@@ -3,10 +3,13 @@ import type { InferGetStaticPropsType } from 'astro'
 import { Image } from 'astro:assets'
 import Layout from '~/layouts/Layout.astro'
 import SectionDivider from '~/components/base/SectionDivider.astro'
-import RepoStars from '~/components/projects/RepoStars.astro'
+import DownloadButton from '~/components/projects/DownloadButton.astro'
+import LanguageBar from '~/components/projects/LanguageBar.astro'
 import ReleaseRow from '~/components/projects/ReleaseRow.astro'
-import { getAllProjects, getProjectReleases, releaseVersion } from '~/lib/data'
-import { formatDate, withBase } from '~/lib/utils'
+import RepoStars from '~/components/projects/RepoStars.astro'
+import { getAllProjects, getProjectReleases } from '~/lib/data'
+import { compactNumber, getRepoStats } from '~/lib/stats'
+import { withBase } from '~/lib/utils'
 
 export async function getStaticPaths() {
   const projects = await getAllProjects()
@@ -15,16 +18,19 @@ export async function getStaticPaths() {
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>
 
+const RELEASES_SHOWN = 6
+
 const { project } = Astro.props
-const { name, tagline, description, platforms, icon, website, githubUrl, star } = project.data
+const { name, tagline, description, platforms, icon, githubUrl, features, screenshots, downloads, install, links } = project.data
+const { stars, downloads: downloadCount, languages } = getRepoStats(githubUrl)
 const releases = await getProjectReleases(project.id)
-const [latest] = releases
+const portrait = screenshots[0].src.height > screenshots[0].src.width
 ---
 
 <Layout title={name} description={`${tagline}. ${description}`} image={`/og/projects/${project.id}.png`}>
-  <div class="relative z-[1]">
+  <div class="relative z-[1]" data-project={project.id}>
     <div class="px-6 sm:px-8 py-8 pb-10">
-      <a href={withBase('/projects')} class="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
+      <a href={withBase('/projects')} class="project-link">
         <span class="icon-[mdi--chevron-left] size-4" aria-hidden="true"></span>All projects
       </a>
       <div class="mt-6 flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-7">
@@ -36,27 +42,123 @@ const [latest] = releases
       </div>
       <p class="mt-6 text-pretty text-muted-foreground">{description}</p>
       <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
-        <a href={website} target="_blank" rel="noopener noreferrer" class="accent-button">
-          <span class="icon-[mdi--download] size-4" aria-hidden="true"></span>
-          Download{latest && ` v${releaseVersion(latest, project.id)}`}
-        </a>
-        <RepoStars {githubUrl} stars={star} />
-        <span class="text-sm text-muted-foreground">{platforms.join(' · ')}</span>
+        <DownloadButton {project} />
+        <a href="#downloads" class="project-link">All downloads</a>
+        <RepoStars {githubUrl} {stars} />
+        <span class="project-stat">
+          <span class="icon-[mdi--tray-arrow-down] size-4" aria-hidden="true"></span>{compactNumber(downloadCount)}+ downloads
+        </span>
+      </div>
+      <ul class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+        {
+          links.map(({ label, url }) => (
+            <li>
+              <a href={url} target="_blank" rel="noopener noreferrer" class="text-accent-link hover:underline">
+                {label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <SectionDivider />
+    <div class="project-glow px-6 sm:px-8 py-8">
+      <h2 class="sr-only">Screenshots</h2>
+      <div class:list={['grid gap-4', portrait ? 'grid-cols-2 sm:grid-cols-4' : 'sm:grid-cols-2']}>
+        {
+          screenshots.map(({ src, alt }) => (
+            <Image
+              {src}
+              {alt}
+              width={portrait ? 220 : 480}
+              densities={[1, 2]}
+              data-zoom-src={src.src}
+              class="project-screen h-full w-full rounded-lg border border-border object-cover object-top"
+            />
+          ))
+        }
       </div>
     </div>
-    {
-      releases.length > 0 && (
-        <>
-          <SectionDivider />
-          <div class="px-6 sm:px-8 py-8 pb-10">
-            <h2 class="text-2xl sm:text-3xl tracking-tight">Releases</h2>
-            <p class="mb-4 mt-1 text-muted-foreground">Last updated {formatDate(latest.data.pubDate)}</p>
-            {releases.map((post) => (
-              <ReleaseRow {post} />
-            ))}
-          </div>
-        </>
-      )
-    }
+
+    <SectionDivider />
+    <div class="px-6 sm:px-8 py-8 pb-10">
+      <h2 class="text-2xl sm:text-3xl tracking-tight">What it does</h2>
+      <dl class="mt-6 grid gap-x-10 gap-y-6 sm:grid-cols-2">
+        {
+          features.map(({ title, text }) => (
+            <div>
+              <dt class="font-semibold">{title}</dt>
+              <dd class="mt-1 text-sm text-muted-foreground text-pretty">{text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+
+    <SectionDivider />
+    <div id="downloads" class="scroll-mt-8 px-6 sm:px-8 py-8 pb-10">
+      <h2 class="text-2xl sm:text-3xl tracking-tight">Downloads</h2>
+      <p class="mt-1 text-muted-foreground">Always the latest release, straight from GitHub.</p>
+      <dl class="mt-6 grid gap-5">
+        {
+          downloads.map(({ os, files }) => (
+            <div class="sm:flex sm:gap-6">
+              <dt class="w-24 shrink-0 pt-1 font-semibold">{os}</dt>
+              <dd class="mt-2 flex flex-wrap gap-2 sm:mt-0">
+                {files.map(({ label, file }) => (
+                  <a
+                    href={`${githubUrl}/releases/latest/download/${file}`}
+                    class="rounded-md border border-border px-3 py-1.5 text-sm transition-colors hover:border-accent-link hover:text-accent-link"
+                  >
+                    {label}
+                  </a>
+                ))}
+              </dd>
+            </div>
+          ))
+        }
+        {
+          install.map(({ label, command }) => (
+            <div>
+              <dt class="text-sm text-muted-foreground">{label}</dt>
+              <dd class="mt-1">
+                <code class="block overflow-x-auto rounded-md border border-border bg-muted/40 px-3 py-2 font-mono text-sm">{command}</code>
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+
+    <SectionDivider />
+    <div class="px-6 sm:px-8 py-8">
+      <h2 class="mb-5 text-2xl sm:text-3xl tracking-tight">Under the hood</h2>
+      <LanguageBar {languages} size="lg" />
+      <p class="mt-4 text-sm text-muted-foreground">Runs on {platforms.join(', ')}.</p>
+    </div>
+
+    <SectionDivider />
+    <div class="px-6 sm:px-8 py-8 pb-10">
+      <div class="mb-3 flex items-baseline justify-between gap-4">
+        <h2 class="text-2xl sm:text-3xl tracking-tight">Releases</h2>
+        {
+          releases.length > RELEASES_SHOWN && (
+            <a href={withBase(`/tags/${project.id}`)} class="text-sm text-accent-link hover:underline">
+              All {releases.length}
+            </a>
+          )
+        }
+      </div>
+      {releases.slice(0, RELEASES_SHOWN).map((post) => <ReleaseRow {post} />)}
+    </div>
   </div>
 </Layout>
+
+<script>
+  import mediumZoom from 'medium-zoom/dist/pure'
+
+  document.addEventListener('astro:page-load', () => {
+    mediumZoom('.project-screen', { background: 'rgb(9 9 11 / 0.92)', margin: 24 })
+  })
+</script>

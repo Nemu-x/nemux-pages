@@ -2,21 +2,27 @@
 import type { CollectionEntry } from 'astro:content'
 import { Image } from 'astro:assets'
 import { getProjectReleases, releaseVersion } from '~/lib/data'
+import { compactNumber, getRepoStats } from '~/lib/stats'
 import { formatDate, withBase } from '~/lib/utils'
+import DownloadButton from './DownloadButton.astro'
+import LanguageBar from './LanguageBar.astro'
 import RepoStars from './RepoStars.astro'
+import Screens from './Screens.astro'
 
 interface Props {
   project: CollectionEntry<'projects'>
 }
 
 const { project } = Astro.props
-const { name, tagline, description, platforms, icon, website, githubUrl, star } = project.data
+const { name, tagline, description, platforms, icon, githubUrl, screenshots, links } = project.data
+const { stars, downloads, languages } = getRepoStats(githubUrl)
+const wiki = links.find(({ label }) => label === 'Wiki')
 const [latest] = await getProjectReleases(project.id)
 const detailsUrl = withBase(`/projects/${project.id}`)
 ---
 
-<article class="group px-6 sm:px-8 py-7 transition-colors duration-300 hover:bg-muted/30">
-  <div class="flex items-start gap-4 sm:gap-6">
+<article class="group" data-project={project.id}>
+  <div class="flex items-start gap-4 px-6 pt-8 sm:gap-6 sm:px-8">
     <a href={detailsUrl} class="shrink-0" tabindex="-1" aria-hidden="true">
       <Image src={icon} alt="" width={80} height={80} densities={[1, 2]} class="size-14 sm:size-20 rounded-2xl" loading="eager" />
     </a>
@@ -36,14 +42,29 @@ const detailsUrl = withBase(`/projects/${project.id}`)
       </div>
       <p class="mt-1 text-foreground/90">{tagline}</p>
       <p class="mt-1 text-sm text-muted-foreground text-pretty">{description}</p>
-      <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
-        <a href={website} target="_blank" rel="noopener noreferrer" class="accent-button">
-          <span class="icon-[mdi--download] size-4" aria-hidden="true"></span>
-          Download<span class="sr-only"> {name}</span>
-        </a>
-        <RepoStars {githubUrl} stars={star} />
-        <span class="text-sm text-muted-foreground">{platforms.join(' · ')}</span>
-      </div>
+      <p class="mt-2 text-sm text-muted-foreground">{platforms.join(' · ')}</p>
     </div>
   </div>
+  <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 px-6 sm:pl-[8.5rem] sm:pr-8">
+    <DownloadButton {project} />
+    {
+      wiki && (
+        <a href={wiki.url} target="_blank" rel="noopener noreferrer" class="project-link">
+          <span class="icon-[mdi--book-open-variant-outline] size-4" aria-hidden="true" />
+          Wiki<span class="sr-only"> of {name}</span>
+        </a>
+      )
+    }
+    <RepoStars {githubUrl} {stars} />
+    <span class="project-stat">
+      <span class="icon-[mdi--tray-arrow-down] size-4" aria-hidden="true"></span>
+      {compactNumber(downloads)}+<span class="sr-only"> downloads</span>
+    </span>
+  </div>
+  <div class="mt-6 px-6 sm:pl-[8.5rem] sm:pr-8">
+    <LanguageBar {languages} />
+  </div>
+  <a href={detailsUrl} class="mt-4 block" tabindex="-1" aria-hidden="true">
+    <Screens {screenshots} />
+  </a>
 </article>

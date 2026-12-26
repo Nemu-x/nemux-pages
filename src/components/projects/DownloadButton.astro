@@ -1,0 +1,52 @@
+---
+import type { CollectionEntry } from 'astro:content'
+
+interface Props {
+  project: CollectionEntry<'projects'>
+}
+
+const { name, website, githubUrl, downloads } = Astro.props.project.data
+
+// Platform -> file of the latest release. Unknown platforms keep the link to the download page.
+const targets = Object.fromEntries(
+  downloads.flatMap(({ os, files }) =>
+    files.flatMap(({ detect, file }) => (detect ? [[detect, { os, url: `${githubUrl}/releases/latest/download/${file}` }]] : []))
+  )
+)
+---
+
+<a href={website} class="accent-button" data-download={JSON.stringify(targets)}>
+  <span class="icon-[mdi--download] size-4" aria-hidden="true"></span>
+  <span><span class="sr-only">{name}: </span>Download<span data-download-os></span></span>
+</a>
+
+<script>
+  type Target = { os: string; url: string }
+  type UAData = { platform: string; getHighEntropyValues(hints: string[]): Promise<{ architecture?: string }> }
+
+  async function detectPlatform(): Promise<string | undefined> {
+    const ua = navigator.userAgent
+    // TV boxes come with different CPUs, so they get the page with all builds.
+    if (/Android/.test(ua)) return /TV|AFT|BRAVIA/i.test(ua) ? undefined : 'android'
+    if (/iPhone|iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return undefined
+    if (/Windows/.test(ua)) {
+      const uaData = (navigator as Navigator & { userAgentData?: UAData }).userAgentData
+      const values = await uaData?.getHighEntropyValues(['architecture']).catch(() => undefined)
+      return values?.architecture === 'arm' ? 'windows-arm' : 'windows'
+    }
+    if (/Macintosh/.test(ua)) return 'macos'
+    if (/Linux/.test(ua) && !/CrOS/.test(ua)) return /aarch64|arm/i.test(ua) ? undefined : 'linux'
+    return undefined
+  }
+
+  document.addEventListener('astro:page-load', async () => {
+    const platform = await detectPlatform()
+    if (!platform) return
+    document.querySelectorAll<HTMLAnchorElement>('a[data-download]').forEach((link) => {
+      const target = (JSON.parse(link.dataset.download!) as Record<string, Target>)[platform]
+      if (!target) return
+      link.href = target.url
+      link.querySelector('[data-download-os]')!.textContent = ` for ${target.os}`
+    })
+  })
+</script>

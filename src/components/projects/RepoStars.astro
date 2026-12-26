@@ -9,12 +9,7 @@ const { githubUrl, stars } = Astro.props
 const repo = new URL(githubUrl).pathname.slice(1)
 ---
 
-<a
-  href={githubUrl}
-  target="_blank"
-  rel="noopener noreferrer"
-  class="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
->
+<a href={githubUrl} target="_blank" rel="noopener noreferrer" class="project-link">
   <span class="icon-[mdi--github] size-4" aria-hidden="true"></span>
   <span class="tabular-nums" data-repo-stars={repo}>{stars}</span>
   <span class="sr-only">stars on GitHub</span>

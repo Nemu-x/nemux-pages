@@ -1,0 +1,75 @@
+{
+  "repos": {
+    "Nemu-x/SlothClash": {
+      "stars": 424,
+      "downloads": 11841,
+      "languages": {
+        "Go": 1940983,
+        "TypeScript": 967696,
+        "JavaScript": 127672,
+        "CSS": 120444,
+        "Python": 22531,
+        "Shell": 16946,
+        "Objective-C": 15374,
+        "NSIS": 15305,
+        "PowerShell": 1767,
+        "HTML": 288
+      }
+    },
+    "Nemu-x/ClashFest": {
+      "stars": 269,
+      "downloads": 32325,
+      "languages": {
+        "Kotlin": 2868202,
+        "Go": 418125,
+        "C": 43559,
+        "Python": 14767,
+        "CMake": 5800,
+        "Java": 161
+      }
+    },
+    "Nemu-x/SwissKnife-for-MS-Graph": {
+      "stars": 6,
+      "downloads": 1022,
+      "languages": {
+        "Go": 1231747,
+        "TypeScript": 855878,
+        "JavaScript": 33726,
+        "Shell": 20541,
+        "PowerShell": 16674,
+        "Python": 10453,
+        "CSS": 2860,
+        "Ruby": 2228,
+        "HTML": 285
+      }
+    },
+    "Nemu-x/desync": {
+      "stars": 2,
+      "downloads": 185,
+      "languages": {
+        "Go": 678565
+      }
+    },
+    "Nemu-x/clash-companion": {
+      "stars": 0,
+      "downloads": 0,
+      "languages": {
+        "Go": 203272
+      }
+    },
+    "Nemu-x/nemux-ledger": {
+      "stars": 0,
+      "downloads": 530,
+      "languages": {
+        "Lua": 720922,
+        "JavaScript": 1508
+      }
+    }
+  },
+  "mergedPullRequests": {
+    "MetaCubeX/mihomo": 6,
+    "getmikan/Citrus": 217,
+    "clash-verge-rev/clash-verge-rev": 3,
+    "PasarGuard/panel": 2
+  }
+}

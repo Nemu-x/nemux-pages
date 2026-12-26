@@ -105,31 +105,6 @@ export interface TagsConfig {
   introduce: string
 }
 
-export interface Skill {
-  icon: string
-  name: string
-  url?: string
-}
-
-export interface SkillData {
-  direction: 'left' | 'right'
-  skills: Skill[]
-}
-
-/**
- * SkillsShowcase 配置接口 / SkillsShowcase configuration type
- * @property {boolean} SKILLS_ENABLED  - 是否启用SkillsShowcase功能 / Whether to enable SkillsShowcase features
- * @property {Object} SKILLS_DATA - 技能展示数据 / Skills showcase data
- * @property {string} SKILLS_DATA.direction - 技能展示方向 / Skills showcase direction
- * @property {Object} SKILLS_DATA.skills - 技能展示数据 / Skills showcase data
- * @property {string} SKILLS_DATA.skills.icon - 技能图标 / Skills icon
- * @property {string} SKILLS_DATA.skills.name - 技能名称 / Skills name
- */
-export interface SkillsShowcaseConfig {
-  SKILLS_ENABLED: boolean
-  SKILLS_DATA: SkillData[]
-}
-
 /**
  * GitHub配置类型 / GitHub configuration type
  * @property {boolean} ENABLED - 是否启用GitHub功能 / Whether to enable GitHub features

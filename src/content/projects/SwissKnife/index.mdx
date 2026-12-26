@@ -7,6 +7,50 @@ order: 3
 githubUrl: 'https://github.com/Nemu-x/SwissKnife-for-MS-Graph'
 website: 'https://nemu-x.github.io/SwissKnife-for-MS-Graph/'
 icon: '../../../assets/projects/swissknife.webp'
-star: 6
-fork: 0
+downloads:
+  - os: 'Windows'
+    files:
+      - { label: 'Installer x64', file: 'SwissKnifeGraph-windows-amd64-installer.exe', detect: 'windows' }
+      - { label: 'Portable x64', file: 'SwissKnifeGraph-windows-amd64-portable.exe' }
+      - { label: 'Installer ARM64', file: 'SwissKnifeGraph-windows-arm64-installer.exe', detect: 'windows-arm' }
+      - { label: 'Portable ARM64', file: 'SwissKnifeGraph-windows-arm64-portable.exe' }
+  - os: 'macOS'
+    files:
+      - { label: 'Apple Silicon', file: 'SwissKnifeGraph-macos-arm64.dmg', detect: 'macos' }
+      - { label: 'Intel', file: 'SwissKnifeGraph-macos-intel.dmg' }
+  - os: 'Linux'
+    files:
+      - { label: 'AppImage x64', file: 'SwissKnifeGraph-x86_64.AppImage', detect: 'linux' }
+      - { label: 'deb x64', file: 'SwissKnifeGraph-linux-amd64.deb' }
+      - { label: 'rpm x64', file: 'SwissKnifeGraph-linux-amd64.rpm' }
+      - { label: 'tar.gz x64', file: 'SwissKnifeGraph-linux-amd64.tar.gz' }
+      - { label: 'AppImage ARM64', file: 'SwissKnifeGraph-aarch64.AppImage' }
+      - { label: 'deb ARM64', file: 'SwissKnifeGraph-linux-arm64.deb' }
+      - { label: 'rpm ARM64', file: 'SwissKnifeGraph-linux-arm64.rpm' }
+      - { label: 'tar.gz ARM64', file: 'SwissKnifeGraph-linux-arm64.tar.gz' }
+install:
+  - { label: 'Arch Linux (AUR)', command: 'yay -S swissknife-graph-bin' }
+features:
+  - title: 'Preview, confirm, apply'
+    text: "Every action lists what will change before it touches the tenant, then logs it."
+  - title: 'Describe the task'
+    text: "Press Ctrl+K, type what you need, and land on the right form."
+  - title: 'Incident response'
+    text: "Purge phishing mail, kill sessions and remove suspicious rules in one workflow."
+  - title: 'Community action packs'
+    text: "Install signed workflows and reports from the Action Hub, or write your own."
+screenshots:
+  - src: '../../../assets/projects/swissknife/dashboard.webp'
+    alt: 'Tenant dashboard with license usage'
+  - src: '../../../assets/projects/swissknife/workflow.webp'
+    alt: 'Compromised account workflow with a preview of every change'
+  - src: '../../../assets/projects/swissknife/action-hub.webp'
+    alt: 'Action Hub with signed community packs'
+  - src: '../../../assets/projects/swissknife/palette.webp'
+    alt: 'Task search opened with Ctrl+K'
+links:
+  - { label: 'Wiki', url: 'https://github.com/Nemu-x/SwissKnife-for-MS-Graph/wiki' }
+  - { label: 'Action Hub', url: 'https://github.com/Nemu-x/SwissKnife-Action-Hub' }
+  - { label: 'Permissions it needs', url: 'https://github.com/Nemu-x/SwissKnife-for-MS-Graph/wiki/Permissions' }
+  - { label: 'Report a bug', url: 'https://github.com/Nemu-x/SwissKnife-for-MS-Graph/issues' }
 ---

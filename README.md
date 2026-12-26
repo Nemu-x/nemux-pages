@@ -45,7 +45,7 @@ Use: `nemux`, `slothclash`, `clashfest`, `swissknife`, `release`
 
 ## Automatic release posts
 
-`.github/workflows/sync-releases.yml` runs every 6 hours (and on manual dispatch): it checks GitHub releases of SlothClash, ClashFest, and SwissKnife-for-MS-Graph via `scripts/sync-releases.ts`, creates a post for each new release (refreshing star/fork counts along the way), commits, and triggers the Pages deploy. Without a new release nothing is committed. Manually written posts are never touched — a release is skipped if a post folder with its slug already exists.
+`.github/workflows/sync-releases.yml` runs every 6 hours (and on manual dispatch): it checks GitHub releases of SlothClash, ClashFest, and SwissKnife-for-MS-Graph via `scripts/sync-releases.ts`, creates a post for each new release (refreshing `src/content/stats.json` along the way), commits, and triggers the Pages deploy. Without a new release nothing is committed. To refresh the numbers by hand: `pnpm tsx scripts/sync-releases.ts --stats`. Manually written posts are never touched — a release is skipped if a post folder with its slug already exists.
 
 ## Production build
 

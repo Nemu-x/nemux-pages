@@ -4,9 +4,9 @@
  * - Fetches releases for each tracked repo and creates a post under
  *   src/content/posts/<slug>-<version>/index.md for releases published
  *   after CUTOFF that don't have a post yet (drafts/prereleases skipped).
- * - Updates star/fork counts in src/content/projects/<name>/index.mdx, but only
- *   when there is a new post: the site refreshes the numbers in the browser, so
- *   a changed star count alone is not worth a commit and a deploy.
+ * - Refreshes src/content/stats.json (stars, downloads, languages), but only when
+ *   there is a new post: a changed number alone is not worth a commit and a deploy.
+ *   Pass --stats to refresh it anyway.
  *
  * Auth is optional: set GITHUB_TOKEN to raise the API rate limit.
  * Run: pnpm tsx scripts/sync-releases.ts
@@ -20,18 +20,16 @@ interface TrackedRepo {
   name: string
   postSlug: string
   tag: string
-  projectDir: string
 }
 
 const REPOS: TrackedRepo[] = [
-  { repo: 'Nemu-x/SlothClash', name: 'SlothClash', postSlug: 'slothclash', tag: 'slothclash', projectDir: 'SlothClash' },
-  { repo: 'Nemu-x/ClashFest', name: 'ClashFest', postSlug: 'clashfest', tag: 'clashfest', projectDir: 'ClashFest' },
+  { repo: 'Nemu-x/SlothClash', name: 'SlothClash', postSlug: 'slothclash', tag: 'slothclash' },
+  { repo: 'Nemu-x/ClashFest', name: 'ClashFest', postSlug: 'clashfest', tag: 'clashfest' },
   {
     repo: 'Nemu-x/SwissKnife-for-MS-Graph',
     name: 'SwissKnife for MS Graph',
     postSlug: 'swissknife',
     tag: 'swissknife',
-    projectDir: 'SwissKnife',
   },
 ]
 
@@ -40,7 +38,7 @@ const CUTOFF = new Date('2026-07-01T00:00:00Z')
 
 const ROOT = path.resolve(import.meta.dirname, '..')
 const POSTS_DIR = path.join(ROOT, 'src', 'content', 'posts')
-const PROJECTS_DIR = path.join(ROOT, 'src', 'content', 'projects')
+const STATS_FILE = path.join(ROOT, 'src', 'content', 'stats.json')
 
 interface Release {
   tag_name: string
@@ -115,15 +113,33 @@ async function syncPosts(entry: TrackedRepo): Promise<string[]> {
   return created
 }
 
-async function syncProjectStats(entry: TrackedRepo): Promise<void> {
-  const file = path.join(PROJECTS_DIR, entry.projectDir, 'index.mdx')
-  if (!fs.existsSync(file)) return
-  const info = await api<{ stargazers_count: number; forks_count: number }>(`/repos/${entry.repo}`)
-  const updated = fs
-    .readFileSync(file, 'utf8')
-    .replace(/^star: \d+$/m, `star: ${info.stargazers_count}`)
-    .replace(/^fork: \d+$/m, `fork: ${info.forks_count}`)
-  fs.writeFileSync(file, updated)
+/** Other repos shown on the site; only their stats are needed. */
+const EXTRA_REPOS = ['Nemu-x/desync', 'Nemu-x/clash-companion', 'Nemu-x/nemux-ledger']
+const UPSTREAM_REPOS = ['MetaCubeX/mihomo', 'getmikan/Citrus', 'clash-verge-rev/clash-verge-rev', 'PasarGuard/panel']
+
+async function repoStats(repo: string) {
+  const [info, languages, releases] = await Promise.all([
+    api<{ stargazers_count: number }>(`/repos/${repo}`),
+    api<Record<string, number>>(`/repos/${repo}/languages`),
+    api<{ assets: { download_count: number }[] }[]>(`/repos/${repo}/releases?per_page=100`),
+  ])
+  const downloads = releases.flatMap((release) => release.assets).reduce((sum, asset) => sum + asset.download_count, 0)
+  return { stars: info.stargazers_count, downloads, languages }
+}
+
+async function mergedPullRequests(repo: string): Promise<number> {
+  const query = encodeURIComponent(`repo:${repo} is:pr is:merged author:Nemu-x`)
+  return (await api<{ total_count: number }>(`/search/issues?q=${query}&per_page=1`)).total_count
+}
+
+async function syncStats(): Promise<void> {
+  const repos = [...REPOS.map((entry) => entry.repo), ...EXTRA_REPOS]
+  const [stats, merged] = await Promise.all([Promise.all(repos.map(repoStats)), Promise.all(UPSTREAM_REPOS.map(mergedPullRequests))])
+  const data = {
+    repos: Object.fromEntries(repos.map((repo, i) => [repo, stats[i]])),
+    mergedPullRequests: Object.fromEntries(UPSTREAM_REPOS.map((repo, i) => [repo, merged[i]])),
+  }
+  fs.writeFileSync(STATS_FILE, `${JSON.stringify(data, null, 2)}\n`)
 }
 
 const createdAll: string[] = []
@@ -132,9 +148,13 @@ for (const entry of REPOS) {
 }
 
 if (createdAll.length) {
-  for (const entry of REPOS) await syncProjectStats(entry)
   console.log(`Created ${createdAll.length} post(s):`)
   for (const dir of createdAll) console.log(`  ${dir}`)
 } else {
   console.log('No new releases.')
+}
+
+if (createdAll.length || process.argv.includes('--stats')) {
+  await syncStats()
+  console.log('Stats refreshed.')
 }

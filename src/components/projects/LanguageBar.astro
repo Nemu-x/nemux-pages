@@ -1,0 +1,37 @@
+---
+import { languageShares } from '~/lib/stats'
+
+interface Props {
+  languages: Record<string, number>
+  size?: 'sm' | 'lg'
+}
+
+const { languages, size = 'sm' } = Astro.props
+const shares = languageShares(languages)
+const format = (percent: number) => (percent < 10 ? percent.toFixed(1) : Math.round(percent))
+---
+
+<div>
+  {
+    shares.length > 1 && (
+      <div class:list={['flex gap-0.5 overflow-hidden rounded-full', size === 'lg' ? 'h-3' : 'h-1.5']} aria-hidden="true">
+        {shares.map(({ color, percent }) => (
+          <span style={`background:${color};flex:${percent} 0 3px`} />
+        ))}
+      </div>
+    )
+  }
+  <ul
+    class:list={['flex flex-wrap text-muted-foreground', size === 'lg' ? 'mt-4 gap-x-6 gap-y-2 text-sm' : 'mt-2 gap-x-4 gap-y-1 text-xs']}
+  >
+    {
+      shares.map(({ name, color, percent }) => (
+        <li class="inline-flex items-center gap-1.5">
+          <span class="size-2 rounded-full" style={`background:${color}`} aria-hidden="true" />
+          <span class="text-foreground/90">{name}</span>
+          <span class="tabular-nums">{format(percent)}%</span>
+        </li>
+      ))
+    }
+  </ul>
+</div>

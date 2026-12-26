@@ -48,8 +48,23 @@ const projects = defineCollection({
       githubUrl: z.string(),
       website: z.string(),
       icon: image(),
-      star: z.number(),
-      fork: z.number(),
+      /** Files of the latest GitHub release. "detect" marks the default for a platform. */
+      downloads: z.array(
+        z.object({
+          os: z.string(),
+          files: z.array(
+            z.object({
+              label: z.string(),
+              file: z.string(),
+              detect: z.enum(['windows', 'windows-arm', 'macos', 'linux', 'android']).optional(),
+            })
+          ),
+        })
+      ),
+      install: z.array(z.object({ label: z.string(), command: z.string() })).default([]),
+      features: z.array(z.object({ title: z.string(), text: z.string() })),
+      screenshots: z.array(z.object({ src: image(), alt: z.string() })),
+      links: z.array(z.object({ label: z.string(), url: z.string() })),
       draft: z.boolean().default(false),
     }),
 })
