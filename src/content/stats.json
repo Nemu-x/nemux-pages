@@ -2,7 +2,7 @@
   "repos": {
     "Nemu-x/SlothClash": {
       "stars": 424,
-      "downloads": 12068,
+      "downloads": 12153,
       "languages": {
         "Go": 1946327,
         "TypeScript": 967696,
@@ -19,27 +19,27 @@
         {
           "tag": "v1.0.0",
           "date": "2026-12-18",
-          "downloads": 490
+          "downloads": 528
         },
         {
           "tag": "v0.12.0",
           "date": "2026-12-13",
-          "downloads": 490
+          "downloads": 499
         },
         {
           "tag": "v0.11.0",
           "date": "2026-11-19",
-          "downloads": 1055
+          "downloads": 1058
         },
         {
           "tag": "v0.10.1",
           "date": "2026-11-14",
-          "downloads": 548
+          "downloads": 550
         },
         {
           "tag": "v0.10.0",
           "date": "2026-10-31",
-          "downloads": 1780
+          "downloads": 1812
         },
         {
           "tag": "v0.9.4",
@@ -59,7 +59,7 @@
         {
           "tag": "v0.9.1",
           "date": "2026-08-08",
-          "downloads": 759
+          "downloads": 760
         },
         {
           "tag": "v0.9.0",
@@ -80,9 +80,9 @@
     },
     "Nemu-x/ClashFest": {
       "stars": 269,
-      "downloads": 32535,
+      "downloads": 32707,
       "languages": {
-        "Kotlin": 2870039,
+        "Kotlin": 2870214,
         "Go": 418125,
         "C": 43559,
         "Python": 14767,
@@ -91,19 +91,24 @@
       },
       "releases": [
         {
+          "tag": "v1.6.0",
+          "date": "2026-12-29",
+          "downloads": 103
+        },
+        {
           "tag": "v1.5.1",
           "date": "2026-12-19",
-          "downloads": 1313
+          "downloads": 1370
         },
         {
           "tag": "v1.5.0",
           "date": "2026-12-13",
-          "downloads": 1004
+          "downloads": 1006
         },
         {
           "tag": "v1.4.2",
           "date": "2026-11-19",
-          "downloads": 2651
+          "downloads": 2652
         },
         {
           "tag": "v1.4.1",
@@ -113,17 +118,17 @@
         {
           "tag": "v1.4.0",
           "date": "2026-11-14",
-          "downloads": 100
+          "downloads": 101
         },
         {
           "tag": "v1.3.0",
           "date": "2026-10-23",
-          "downloads": 3273
+          "downloads": 3274
         },
         {
           "tag": "v1.2.2",
           "date": "2026-10-06",
-          "downloads": 2755
+          "downloads": 2756
         },
         {
           "tag": "v1.2.1",
@@ -144,17 +149,12 @@
           "tag": "v1.0.0",
           "date": "2026-08-19",
           "downloads": 2753
-        },
-        {
-          "tag": "v0.10.2",
-          "date": "2026-07-24",
-          "downloads": 3101
         }
       ]
     },
     "Nemu-x/SwissKnife-for-MS-Graph": {
       "stars": 6,
-      "downloads": 1074,
+      "downloads": 1104,
       "languages": {
         "Go": 1231747,
         "TypeScript": 855878,
@@ -170,7 +170,7 @@
         {
           "tag": "v2.0.0",
           "date": "2026-10-11",
-          "downloads": 851
+          "downloads": 881
         },
         {
           "tag": "v1.1.0",
@@ -263,7 +263,7 @@
     },
     "Nemu-x/nemux-ledger": {
       "stars": 0,
-      "downloads": 548,
+      "downloads": 565,
       "languages": {
         "Lua": 720922,
         "JavaScript": 1508
@@ -272,27 +272,27 @@
         {
           "tag": "v0.10.1",
           "date": "2026-12-15",
-          "downloads": 64
+          "downloads": 77
         },
         {
           "tag": "v0.10.0",
           "date": "2026-12-11",
-          "downloads": 40
+          "downloads": 41
         },
         {
           "tag": "v0.9.2",
           "date": "2026-12-08",
-          "downloads": 40
+          "downloads": 41
         },
         {
           "tag": "v0.9.1",
           "date": "2026-12-04",
-          "downloads": 44
+          "downloads": 45
         },
         {
           "tag": "v0.9.0",
           "date": "2026-12-04",
-          "downloads": 35
+          "downloads": 36
         },
         {
           "tag": "v0.8.0",
@@ -329,7 +329,7 @@
   },
   "mergedPullRequests": {
     "MetaCubeX/mihomo": 6,
-    "getmikan/Citrus": 224,
+    "getmikan/Citrus": 236,
     "clash-verge-rev/clash-verge-rev": 3,
     "PasarGuard/panel": 2
   }
