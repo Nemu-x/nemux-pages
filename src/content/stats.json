@@ -2,13 +2,13 @@
   "repos": {
     "Nemu-x/SlothClash": {
       "stars": 424,
-      "downloads": 12153,
+      "downloads": 12330,
       "languages": {
         "Go": 1946327,
-        "TypeScript": 967696,
-        "JavaScript": 127672,
-        "CSS": 120444,
-        "Python": 22531,
+        "TypeScript": 967689,
+        "CSS": 133549,
+        "JavaScript": 129120,
+        "Python": 42403,
         "Shell": 16946,
         "Objective-C": 15374,
         "NSIS": 15305,
@@ -17,29 +17,34 @@
       },
       "releases": [
         {
+          "tag": "v1.1.0",
+          "date": "2026-12-29",
+          "downloads": 99
+        },
+        {
           "tag": "v1.0.0",
           "date": "2026-12-18",
-          "downloads": 528
+          "downloads": 562
         },
         {
           "tag": "v0.12.0",
           "date": "2026-12-13",
-          "downloads": 499
+          "downloads": 511
         },
         {
           "tag": "v0.11.0",
           "date": "2026-11-19",
-          "downloads": 1058
+          "downloads": 1070
         },
         {
           "tag": "v0.10.1",
           "date": "2026-11-14",
-          "downloads": 550
+          "downloads": 562
         },
         {
           "tag": "v0.10.0",
           "date": "2026-10-31",
-          "downloads": 1812
+          "downloads": 1820
         },
         {
           "tag": "v0.9.4",
@@ -70,22 +75,18 @@
           "tag": "v0.8.1",
           "date": "2026-07-29",
           "downloads": 2629
-        },
-        {
-          "tag": "v0.8.0",
-          "date": "2026-07-19",
-          "downloads": 236
         }
       ]
     },
     "Nemu-x/ClashFest": {
       "stars": 269,
-      "downloads": 32707,
+      "downloads": 32760,
       "languages": {
         "Kotlin": 2870214,
         "Go": 418125,
         "C": 43559,
-        "Python": 14767,
+        "Python": 31080,
+        "CSS": 9328,
         "CMake": 5800,
         "Java": 161
       },
@@ -93,7 +94,7 @@
         {
           "tag": "v1.6.0",
           "date": "2026-12-29",
-          "downloads": 103
+          "downloads": 151
         },
         {
           "tag": "v1.5.1",
@@ -154,15 +155,15 @@
     },
     "Nemu-x/SwissKnife-for-MS-Graph": {
       "stars": 6,
-      "downloads": 1104,
+      "downloads": 1152,
       "languages": {
         "Go": 1231747,
         "TypeScript": 855878,
-        "JavaScript": 33726,
+        "Python": 47777,
+        "JavaScript": 36455,
         "Shell": 20541,
+        "CSS": 18863,
         "PowerShell": 16674,
-        "Python": 10453,
-        "CSS": 2860,
         "Ruby": 2228,
         "HTML": 285
       },
@@ -170,7 +171,7 @@
         {
           "tag": "v2.0.0",
           "date": "2026-10-11",
-          "downloads": 881
+          "downloads": 929
         },
         {
           "tag": "v1.1.0",
