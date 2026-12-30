@@ -27,6 +27,7 @@ export const zh: Dictionary = {
     all: '全部项目',
     download: '下载',
     play: '开始游戏',
+    fdroid: '在 F-Droid 获取',
     games: '游戏',
     downloadFor: '·',
     allDownloads: '全部下载',

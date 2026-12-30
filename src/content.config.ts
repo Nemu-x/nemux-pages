@@ -63,6 +63,8 @@ const projects = defineCollection({
           })
         )
         .default([]),
+      /** App listing at F-Droid */
+      fdroid: z.string().optional(),
       install: z.array(z.object({ label: z.string(), command: z.string() })).default([]),
       features: z.array(z.object({ title: z.string(), text: z.string() })),
       screenshots: z.array(z.object({ src: image(), alt: z.string() })).default([]),

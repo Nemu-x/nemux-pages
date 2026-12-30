@@ -31,6 +31,7 @@ const {
   website,
   links,
   downloads: files,
+  fdroid,
 } = localizeProject(project, locale)
 const { stars, downloads, languages } = getRepoStats(githubUrl)
 const wiki = links.find(({ label, url }) => /wiki(\/|$)/.test(url) && label)
@@ -64,6 +65,14 @@ const detailsUrl = localePath(`/projects/${project.id}`, locale)
   </div>
   <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 px-6 sm:pl-[8.5rem] sm:pr-8">
     <DownloadButton {project} />
+    {
+      fdroid && (
+        <a href={fdroid} target="_blank" rel="noopener noreferrer" class="outline-button">
+          <span class="icon-[simple-icons--fdroid] size-4" aria-hidden="true" />
+          {t.fdroid}
+        </a>
+      )
+    }
     {
       wiki && (
         <a href={wiki.url} target="_blank" rel="noopener noreferrer" class="project-link">

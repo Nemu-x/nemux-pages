@@ -26,6 +26,7 @@ export const en = {
     all: 'All projects',
     download: 'Download',
     play: 'Play',
+    fdroid: 'Get it on F-Droid',
     games: 'Games',
     downloadFor: 'for',
     allDownloads: 'All downloads',

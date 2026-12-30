@@ -28,6 +28,7 @@ export const ru: Dictionary = {
     all: 'Все проекты',
     download: 'Скачать',
     play: 'Играть',
+    fdroid: 'Открыть в F-Droid',
     games: 'Игры',
     downloadFor: 'для',
     allDownloads: 'Все загрузки',

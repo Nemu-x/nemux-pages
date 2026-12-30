@@ -29,7 +29,7 @@ const RELEASES_SHOWN = 6
 
 const { project, locale } = Astro.props
 const t = useTranslations(locale).projects
-const { name, tagline, description, platforms, icon, githubUrl, website, features, screenshots, games, downloads, install, links } =
+const { name, tagline, description, platforms, icon, githubUrl, website, features, screenshots, games, downloads, fdroid, install, links } =
   localizeProject(project, locale)
 const { stars, downloads: downloadCount, languages, releases: versions } = getRepoStats(githubUrl)
 const releases = await getProjectReleases(project.id)
@@ -52,6 +52,14 @@ const portrait = screenshots.some(({ src }) => src.height > src.width)
       <p class="mt-6 text-pretty text-muted-foreground">{description}</p>
       <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
         <DownloadButton {project} />
+        {
+          fdroid && (
+            <a href={fdroid} target="_blank" rel="noopener noreferrer" class="outline-button">
+              <span class="icon-[simple-icons--fdroid] size-4" aria-hidden="true" />
+              {t.fdroid}
+            </a>
+          )
+        }
         {
           downloads.length > 0 && (
             <a href="#downloads" class="project-link">
