@@ -1,6 +1,6 @@
 # nemux.dev
 
-Home of the open-source apps by [Nemu-x](https://github.com/Nemu-x): SlothClash, ClashFest and SwissKnife for MS Graph — project pages, release notes and dev updates.
+Home of the open-source apps by [Nemu-x](https://github.com/Nemu-x): SlothClash, ClashFest, SwissKnife for MS Graph and ZeroLuck — project pages, release notes and dev updates.
 
 **Live site:** [nemux.dev](https://nemux.dev/)
 
@@ -41,11 +41,11 @@ Your content here. Keep it short — link to the full GitHub release for details
 
 ### Tags
 
-Use: `nemux`, `slothclash`, `clashfest`, `swissknife`, `release`
+Use: `nemux`, `slothclash`, `clashfest`, `swissknife`, `zeroluck`, `release`
 
 ## Automatic release posts
 
-`.github/workflows/sync-releases.yml` runs every 6 hours (and on manual dispatch): it checks GitHub releases of SlothClash, ClashFest, and SwissKnife-for-MS-Graph via `scripts/sync-releases.ts`, creates a post for each new release (refreshing `src/content/stats.json` along the way), commits, and triggers the Pages deploy. Without a new release nothing is committed, except once a week, when the stats are refreshed anyway (this also stops GitHub from switching the schedule off after 60 quiet days). If the stats request fails, the posts still go out. To refresh the numbers by hand: `pnpm tsx scripts/sync-releases.ts --stats`. Manually written posts are never touched — a release is skipped if a post folder with its slug already exists.
+`.github/workflows/sync-releases.yml` runs every 6 hours (and on manual dispatch): it checks GitHub releases of SlothClash, ClashFest, SwissKnife-for-MS-Graph and ZeroLuck via `scripts/sync-releases.ts`, creates a post for each new release (refreshing `src/content/stats.json` along the way), commits, and triggers the Pages deploy. Without a new release nothing is committed, except once a week, when the stats are refreshed anyway (this also stops GitHub from switching the schedule off after 60 quiet days). If the stats request fails, the posts still go out. The numbers on the site are fresher than the file: `deploy.yml` fetches them before every build and rebuilds the site every 3 hours, without a commit. To refresh the file by hand: `pnpm tsx scripts/sync-releases.ts --stats`. Manually written posts are never touched — a release is skipped if a post folder with its slug already exists.
 
 ## Languages
 

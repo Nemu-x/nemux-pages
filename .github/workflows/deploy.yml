@@ -3,6 +3,9 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # Rebuild with fresh stars and downloads. GitHub often starts schedules late.
+  schedule:
+    - cron: '11 */3 * * *'
   workflow_dispatch:
 
 permissions:
@@ -22,8 +25,12 @@ jobs:
         uses: actions/checkout@v4
       - name: Install, build, and upload site
         uses: withastro/action@v6
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           package-manager: pnpm@10
+          # If the stats request fails, the numbers from the repository stay.
+          build-cmd: pnpm tsx scripts/sync-releases.ts --stats-only && pnpm run build
 
   deploy:
     needs: build

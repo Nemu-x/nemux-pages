@@ -32,7 +32,7 @@ const facts = [
   { value: posts.filter((post) => post.data.tags?.includes('release')).length, label: t.home.facts.releases },
   { value: mergedPullRequests, label: t.home.facts.merged },
 ]
-const tilt = ['-rotate-6', 'rotate-3 -translate-y-3', 'rotate-6']
+const tilt = ['-rotate-6', 'rotate-3 -translate-y-3', 'rotate-6', '-rotate-3 -translate-y-2']
 ---
 
 <Layout title={t.home.title} description={t.home.description}>
@@ -52,7 +52,10 @@ const tilt = ['-rotate-6', 'rotate-3 -translate-y-3', 'rotate-6']
         <div class="flex shrink-0 -space-x-5">
           {
             projects.map(({ id, data }, i) => (
-              <a href={localePath(`/projects/${id}`, locale)} class:list={['transition-transform duration-300 hover:z-10 hover:scale-110', tilt[i]]}>
+              <a
+                href={localePath(`/projects/${id}`, locale)}
+                class:list={['transition-transform duration-300 hover:z-10 hover:scale-110', tilt[i]]}
+              >
                 <SlothIcon {id} icon={data.icon} alt={data.name} size={104} class="size-20 sm:size-26 rounded-3xl" />
               </a>
             ))
@@ -136,7 +139,9 @@ const tilt = ['-rotate-6', 'rotate-3 -translate-y-3', 'rotate-6']
               <span class="font-semibold transition-colors group-hover:text-accent-link">{repo}</span>
               <span class="block text-sm text-muted-foreground">{t.upstream[repo]}</span>
             </span>
-            <span class="shrink-0 text-sm text-muted-foreground tabular-nums">{getMergedPullRequests(repo)} {t.home.mergedPrs}</span>
+            <span class="shrink-0 text-sm text-muted-foreground tabular-nums">
+              {getMergedPullRequests(repo)} {t.home.mergedPrs}
+            </span>
           </a>
         ))
       }
@@ -148,7 +153,14 @@ const tilt = ['-rotate-6', 'rotate-3 -translate-y-3', 'rotate-6']
           <SectionDivider />
           <div class="py-8 px-6 sm:px-8">
             <h2 class="mb-3 text-2xl sm:text-3xl tracking-tight">{t.home.year}</h2>
-            <GithubContributions username={GITHUB_USERNAME} tooltipEnabled={TOOLTIP_ENABLED} lang={LOCALE_INFO[locale].lang} labels={t.home.contributions} client:visible transition:animate="none" />
+            <GithubContributions
+              username={GITHUB_USERNAME}
+              tooltipEnabled={TOOLTIP_ENABLED}
+              lang={LOCALE_INFO[locale].lang}
+              labels={t.home.contributions}
+              client:visible
+              transition:animate="none"
+            />
           </div>
         </>
       )

@@ -17,10 +17,26 @@ const targets = Object.fromEntries(
 )
 ---
 
-<a href={website} class="accent-button" data-download={JSON.stringify(targets)} data-for={t.downloadFor}>
-  <span class="icon-[mdi--download] size-4" aria-hidden="true"></span>
-  <span><span class="sr-only">{name}: </span>{t.download}<span data-download-os></span></span>
-</a>
+{
+  downloads.length ? (
+    <a href={website} class="accent-button" data-download={JSON.stringify(targets)} data-for={t.downloadFor}>
+      <span class="icon-[mdi--download] size-4" aria-hidden="true" />
+      <span>
+        <span class="sr-only">{name}: </span>
+        {t.download}
+        <span data-download-os />
+      </span>
+    </a>
+  ) : (
+    <a href={website} class="accent-button">
+      <span class="icon-[mdi--play] size-4" aria-hidden="true" />
+      <span>
+        <span class="sr-only">{name}: </span>
+        {t.play}
+      </span>
+    </a>
+  )
+}
 
 <script>
   type Target = { os: string; url: string }

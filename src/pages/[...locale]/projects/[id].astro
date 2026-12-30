@@ -6,6 +6,7 @@ import { localizeProject } from '~/i18n/project'
 import Layout from '~/layouts/Layout.astro'
 import SectionDivider from '~/components/base/SectionDivider.astro'
 import DownloadButton from '~/components/projects/DownloadButton.astro'
+import GameGrid from '~/components/projects/GameGrid.astro'
 import LanguageBar from '~/components/projects/LanguageBar.astro'
 import ReleaseRow from '~/components/projects/ReleaseRow.astro'
 import RepoStars from '~/components/projects/RepoStars.astro'
@@ -28,10 +29,11 @@ const RELEASES_SHOWN = 6
 
 const { project, locale } = Astro.props
 const t = useTranslations(locale).projects
-const { name, tagline, description, platforms, icon, githubUrl, features, screenshots, downloads, install, links } = localizeProject(project, locale)
+const { name, tagline, description, platforms, icon, githubUrl, website, features, screenshots, games, downloads, install, links } =
+  localizeProject(project, locale)
 const { stars, downloads: downloadCount, languages, releases: versions } = getRepoStats(githubUrl)
 const releases = await getProjectReleases(project.id)
-const portrait = screenshots[0].src.height > screenshots[0].src.width
+const portrait = screenshots.some(({ src }) => src.height > src.width)
 ---
 
 <Layout title={name} description={`${tagline}. ${description}`} image={`/og/projects/${project.id}.png`}>
@@ -50,11 +52,22 @@ const portrait = screenshots[0].src.height > screenshots[0].src.width
       <p class="mt-6 text-pretty text-muted-foreground">{description}</p>
       <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
         <DownloadButton {project} />
-        <a href="#downloads" class="project-link">{t.allDownloads}</a>
+        {
+          downloads.length > 0 && (
+            <a href="#downloads" class="project-link">
+              {t.allDownloads}
+            </a>
+          )
+        }
         <RepoStars {githubUrl} {stars} />
-        <span class="project-stat">
-          <span class="icon-[mdi--tray-arrow-down] size-4" aria-hidden="true"></span>{compactNumber(downloadCount)}+ {t.downloads}
-        </span>
+        {
+          downloads.length > 0 && (
+            <span class="project-stat">
+              <span class="icon-[mdi--tray-arrow-down] size-4" aria-hidden="true" />
+              {compactNumber(downloadCount)}+ {t.downloads}
+            </span>
+          )
+        }
       </div>
       <ul class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">
         {
@@ -71,7 +84,8 @@ const portrait = screenshots[0].src.height > screenshots[0].src.width
 
     <SectionDivider />
     <div class="project-glow px-6 sm:px-8 py-8">
-      <h2 class="sr-only">{t.screenshots}</h2>
+      <h2 class="sr-only">{games.length ? t.games : t.screenshots}</h2>
+      {games.length > 0 && <GameGrid {games} {website} />}
       <div class:list={['grid gap-4', portrait ? 'grid-cols-2 sm:grid-cols-4' : 'sm:grid-cols-2']}>
         {
           screenshots.map(({ src, alt }) => (
@@ -103,47 +117,57 @@ const portrait = screenshots[0].src.height > screenshots[0].src.width
       </dl>
     </div>
 
-    <SectionDivider />
-    <div id="downloads" class="scroll-mt-8 px-6 sm:px-8 py-8 pb-10">
-      <h2 class="text-2xl sm:text-3xl tracking-tight">{t.downloadsTitle}</h2>
-      <p class="mt-1 text-muted-foreground">{t.downloadsLead}</p>
-      <dl class="mt-6 grid gap-5">
-        {
-          downloads.map(({ os, files }) => (
-            <div class="sm:flex sm:gap-6">
-              <dt class="w-24 shrink-0 pt-1 font-semibold">{os}</dt>
-              <dd class="mt-2 flex flex-wrap gap-2 sm:mt-0">
-                {files.map(({ label, file }) => (
-                  <a
-                    href={`${githubUrl}/releases/latest/download/${file}`}
-                    class="rounded-md border border-border px-3 py-1.5 text-sm transition-colors hover:border-accent-link hover:text-accent-link"
-                  >
-                    {label}
-                  </a>
-                ))}
-              </dd>
-            </div>
-          ))
-        }
-        {
-          install.map(({ label, command }) => (
-            <div>
-              <dt class="text-sm text-muted-foreground">{label}</dt>
-              <dd class="mt-1">
-                <code class="block overflow-x-auto rounded-md border border-border bg-muted/40 px-3 py-2 font-mono text-sm">{command}</code>
-              </dd>
-            </div>
-          ))
-        }
-      </dl>
-      <VersionChart releases={versions} />
-    </div>
+    {
+      downloads.length > 0 && (
+        <>
+          <SectionDivider />
+          <div id="downloads" class="scroll-mt-8 px-6 sm:px-8 py-8 pb-10">
+            <h2 class="text-2xl sm:text-3xl tracking-tight">{t.downloadsTitle}</h2>
+            <p class="mt-1 text-muted-foreground">{t.downloadsLead}</p>
+            <dl class="mt-6 grid gap-5">
+              {downloads.map(({ os, files }) => (
+                <div class="sm:flex sm:gap-6">
+                  <dt class="w-24 shrink-0 pt-1 font-semibold">{os}</dt>
+                  <dd class="mt-2 flex flex-wrap gap-2 sm:mt-0">
+                    {files.map(({ label, file }) => (
+                      <a
+                        href={`${githubUrl}/releases/latest/download/${file}`}
+                        class="rounded-md border border-border px-3 py-1.5 text-sm transition-colors hover:border-accent-link hover:text-accent-link"
+                      >
+                        {label}
+                      </a>
+                    ))}
+                  </dd>
+                </div>
+              ))}
+              {install.map(({ label, command }) => (
+                <div>
+                  <dt class="text-sm text-muted-foreground">{label}</dt>
+                  <dd class="mt-1">
+                    <code class="block overflow-x-auto rounded-md border border-border bg-muted/40 px-3 py-2 font-mono text-sm">
+                      {command}
+                    </code>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <VersionChart releases={versions} />
+          </div>
+        </>
+      )
+    }
 
     <SectionDivider />
     <div class="px-6 sm:px-8 py-8">
       <h2 class="mb-5 text-2xl sm:text-3xl tracking-tight">{t.code}</h2>
       <LanguageBar {languages} size="lg" />
-      <p class="mt-4 text-sm text-muted-foreground">{t.runsOn} {platforms.join(', ')}</p>
+      {
+        downloads.length > 0 && (
+          <p class="mt-4 text-sm text-muted-foreground">
+            {t.runsOn} {platforms.join(', ')}
+          </p>
+        )
+      }
     </div>
 
     <SectionDivider />

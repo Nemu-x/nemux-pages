@@ -1,0 +1,50 @@
+---
+import type { CollectionEntry } from 'astro:content'
+import { Image } from 'astro:assets'
+
+interface Props {
+  games: CollectionEntry<'projects'>['data']['games']
+  /** The site where the games run */
+  website: string
+  /** Names only, for the project card */
+  compact?: boolean
+}
+
+const { games, website, compact = false } = Astro.props
+---
+
+<ul class:list={['grid', compact ? 'grid-cols-4 gap-2 sm:gap-4' : 'grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-4']}>
+  {
+    games.map(({ id, name, text, image }) => (
+      <li>
+        <a href={`${website}#/${id}`} class="game-tile block">
+          <span class="block overflow-hidden rounded-lg border border-border">
+            <Image src={image} alt="" width={240} densities={[1, 2]} loading="lazy" class="game-board h-auto w-full" />
+          </span>
+          <span class:list={['game-name mt-2 block font-semibold', compact ? 'text-xs max-sm:sr-only' : 'text-sm']}>{name}</span>
+          {!compact && <span class="mt-0.5 block text-xs text-muted-foreground">{text}</span>}
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .game-board {
+    transition: scale 0.4s ease;
+  }
+  .game-name {
+    transition: color 0.15s ease;
+  }
+  .game-tile:is(:hover, :focus-visible) .game-board {
+    scale: 1.06;
+  }
+  .game-tile:is(:hover, :focus-visible) .game-name {
+    color: hsl(var(--nemux-link));
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .game-board {
+      transition: none;
+    }
+  }
+</style>

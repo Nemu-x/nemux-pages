@@ -68,12 +68,23 @@
     --nemux-link: 338 70% 38%;
   }
 
+  [data-project='zeroluck'] {
+    --nemux-on-accent: 160 45% 9%;
+    --nemux-accent: 157 59% 61%;
+    --nemux-accent-hover: 157 65% 69%;
+    --nemux-link: 160 70% 24%;
+  }
+
   .dark [data-project='slothclash'] {
     --nemux-link: 38 62% 68%;
   }
 
   .dark [data-project='clashfest'] {
     --nemux-link: 342 90% 82%;
+  }
+
+  .dark [data-project='zeroluck'] {
+    --nemux-link: 157 59% 65%;
   }
 }
 

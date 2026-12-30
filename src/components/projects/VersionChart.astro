@@ -40,23 +40,26 @@ const full = (value: number) => value.toLocaleString(lang)
           </div>
         ))}
       </div>
-      <table class="sr-only">
-        <caption>{t.chartTitle}</caption>
-        <thead>
-          <tr>
-            <th scope="col">{t.version}</th>
-            <th scope="col">{t.downloads}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {bars.map(({ tag, downloads }) => (
+      {/* A caption ignores sr-only on its table, so the wrapper hides both. */}
+      <div class="sr-only">
+        <table>
+          <caption>{t.chartTitle}</caption>
+          <thead>
             <tr>
-              <th scope="row">{version(tag)}</th>
-              <td>{full(downloads)}</td>
+              <th scope="col">{t.version}</th>
+              <th scope="col">{t.downloads}</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {bars.map(({ tag, downloads }) => (
+              <tr>
+                <th scope="row">{version(tag)}</th>
+                <td>{full(downloads)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </figure>
   )
 }

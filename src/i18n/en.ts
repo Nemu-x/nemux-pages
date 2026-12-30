@@ -2,8 +2,9 @@ export const en = {
   nav: { projects: 'Projects', desync: 'Desync', posts: 'Posts', home: 'Home', start: 'Get started', tags: 'Tags', language: 'Language' },
   home: {
     title: 'Open-source apps by Nemu-x',
-    description: 'Open-source apps by Nemu-x: SlothClash, ClashFest and SwissKnife for MS Graph. Downloads, releases and dev notes.',
-    lead: 'Open-source apps for private networking and IT admin work, built by Nemu-x.',
+    description:
+      'Open-source apps by Nemu-x: SlothClash, ClashFest, SwissKnife for MS Graph and ZeroLuck. Downloads, releases and dev notes.',
+    lead: 'Open-source apps for private networking and IT admin work, and a few board games. Built by Nemu-x.',
     start: 'Which app do I need?',
     desync: 'YouTube without a VPN',
     facts: { downloads: 'downloads', stars: 'GitHub stars', releases: 'releases since June 2026', merged: 'PRs merged upstream' },
@@ -24,6 +25,8 @@ export const en = {
     lead: 'Free, open-source, and actively maintained.',
     all: 'All projects',
     download: 'Download',
+    play: 'Play',
+    games: 'Games',
     downloadFor: 'for',
     allDownloads: 'All downloads',
     downloads: 'downloads',
@@ -44,7 +47,13 @@ export const en = {
   /** Project texts live in src/content/projects; other languages override them here. */
   projectText: {} as Record<
     string,
-    { tagline: string; description: string; features: { title: string; text: string }[]; screenshots: string[] }
+    {
+      tagline: string
+      description: string
+      features: { title: string; text: string }[]
+      screenshots?: string[]
+      games?: { name: string; text: string }[]
+    }
   >,
   more: {
     'desync': {

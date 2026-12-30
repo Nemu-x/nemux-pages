@@ -4,8 +4,8 @@ export const zh: Dictionary = {
   nav: { projects: '项目', desync: 'Desync', posts: '文章', home: '首页', start: '快速开始', tags: '标签', language: '语言' },
   home: {
     title: 'Nemu-x 的开源应用',
-    description: 'Nemu-x 的开源应用：SlothClash、ClashFest 和 SwissKnife for MS Graph。下载、版本发布与开发笔记。',
-    lead: '面向私密网络和 IT 管理的开源应用，由 Nemu-x 开发。',
+    description: 'Nemu-x 的开源应用：SlothClash、ClashFest、SwissKnife for MS Graph 和 ZeroLuck。下载、版本发布与开发笔记。',
+    lead: '面向私密网络和 IT 管理的开源应用，还有几款棋类游戏，由 Nemu-x 开发。',
     start: '我该用哪个应用？',
     desync: '不用 VPN 看 YouTube',
     facts: { downloads: '次下载', stars: 'GitHub 星标', releases: '个版本（2026 年 6 月起）', merged: '个 PR 被其他项目合并' },
@@ -26,6 +26,8 @@ export const zh: Dictionary = {
     lead: '免费、开源、持续维护。',
     all: '全部项目',
     download: '下载',
+    play: '开始游戏',
+    games: '游戏',
     downloadFor: '·',
     allDownloads: '全部下载',
     downloads: '次下载',
@@ -56,6 +58,7 @@ export const zh: Dictionary = {
     'Roadmap': '路线图',
     'Permissions it needs': '所需权限',
     'Other': '其他',
+    'Browser': '浏览器',
   },
   projectText: {
     slothclash: {
@@ -95,6 +98,26 @@ export const zh: Dictionary = {
         { title: '社区操作包', text: '从 Action Hub 安装已签名的流程和报表，也可以自己编写。' },
       ],
       screenshots: ['租户概览与许可证使用情况', '账户被盗处理流程，附更改预览', '提供已签名操作包的 Action Hub', '按 Ctrl+K 搜索任务'],
+    },
+    zeroluck: {
+      tagline: '没有骰子，没有运气，只凭实力。',
+      description: '在浏览器中玩八款策略棋类游戏，可与电脑或朋友对战。无需账号，没有广告，也没有游戏服务器。',
+      features: [
+        { title: '边玩边学', text: '每款游戏都有教程和图文规则，从没听过的游戏也能轻松上手。' },
+        { title: '五个电脑等级', text: 'AI 在你自己的设备上运行。对局结束后，复盘会指出转折点。' },
+        { title: '和朋友对战', text: '可共用一台设备，也可发送邀请链接。部分网络会阻止联机对战。' },
+        { title: '离线可玩', text: '首次打开后无需联网即可游玩，对局保存在你的浏览器中。' },
+      ],
+      games: [
+        { name: '九子棋', text: '三子连线即可吃子' },
+        { name: '十二子棋', text: '棋子更多，还有斜线' },
+        { name: '虎羊棋', text: '老虎对山羊' },
+        { name: '五子棋', text: '五子连珠' },
+        { name: '六贯棋', text: '连接自己的两边' },
+        { name: '法诺罗纳棋', text: '靠近或远离都能吃子' },
+        { name: '板棋（Hnefatafl）', text: '国王冲向角落' },
+        { name: '立体象棋（Raumschach）', text: '五层棋盘上的国际象棋' },
+      ],
     },
   },
   more: {

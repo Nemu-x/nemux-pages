@@ -16,8 +16,13 @@ export function localizeProject(project: CollectionEntry<'projects'>, locale: Lo
   const { projectText, terms } = useTranslations(locale)
   const text = projectText[id]
   if (!text) return data
-  if (text.features.length !== data.features.length || text.screenshots.length !== data.screenshots.length) {
-    throw new Error(`Translation "${locale}" of project "${id}" does not match its features or screenshots`)
+  const { screenshots = [], games = [] } = text
+  if (
+    text.features.length !== data.features.length ||
+    screenshots.length !== data.screenshots.length ||
+    games.length !== data.games.length
+  ) {
+    throw new Error(`Translation "${locale}" of project "${id}" does not match its features, screenshots or games`)
   }
   const label = (value: string) => terms[value] ?? value
   return {
@@ -25,7 +30,9 @@ export function localizeProject(project: CollectionEntry<'projects'>, locale: Lo
     tagline: text.tagline,
     description: text.description,
     features: text.features,
-    screenshots: data.screenshots.map(({ src }, i) => ({ src, alt: text.screenshots[i] })),
+    screenshots: data.screenshots.map(({ src }, i) => ({ src, alt: screenshots[i] })),
+    games: data.games.map((game, i) => ({ ...game, ...games[i] })),
+    platforms: data.platforms.map(label),
     downloads: data.downloads.map(({ os, files }) => ({ os, files: files.map((file) => ({ ...file, label: label(file.label) })) })),
     links: data.links.map((link) => ({
       label: label(link.label),

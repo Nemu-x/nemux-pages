@@ -6,7 +6,8 @@ const TELEGRAM_URL = 'https://t.me/nemux_dev'
 
 export const SITE: Site = {
   title: 'Nemux',
-  description: 'Open-source apps by Nemu-x: SlothClash, ClashFest and SwissKnife for MS Graph. Downloads, releases and dev notes.',
+  description:
+    'Open-source apps by Nemu-x: SlothClash, ClashFest, SwissKnife for MS Graph and ZeroLuck. Downloads, releases and dev notes.',
   website: 'https://nemux.dev',
   lang: 'en',
   base: '/',

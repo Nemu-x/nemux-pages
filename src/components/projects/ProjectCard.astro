@@ -6,6 +6,7 @@ import { getProjectReleases, releaseVersion } from '~/lib/data'
 import { compactNumber, getRepoStats } from '~/lib/stats'
 import { formatDate, withBase } from '~/lib/utils'
 import DownloadButton from './DownloadButton.astro'
+import GameGrid from './GameGrid.astro'
 import LanguageBar from './LanguageBar.astro'
 import RepoStars from './RepoStars.astro'
 import Screens from './Screens.astro'
@@ -18,7 +19,19 @@ interface Props {
 const { project } = Astro.props
 const locale = getLocale(Astro.url)
 const t = useTranslations(locale).projects
-const { name, tagline, description, platforms, icon, githubUrl, screenshots, links } = localizeProject(project, locale)
+const {
+  name,
+  tagline,
+  description,
+  platforms,
+  icon,
+  githubUrl,
+  screenshots,
+  games,
+  website,
+  links,
+  downloads: files,
+} = localizeProject(project, locale)
 const { stars, downloads, languages } = getRepoStats(githubUrl)
 const wiki = links.find(({ label, url }) => /wiki(\/|$)/.test(url) && label)
 const [latest] = await getProjectReleases(project.id)
@@ -61,15 +74,27 @@ const detailsUrl = localePath(`/projects/${project.id}`, locale)
       )
     }
     <RepoStars {githubUrl} {stars} />
-    <span class="project-stat">
-      <span class="icon-[mdi--tray-arrow-down] size-4" aria-hidden="true"></span>
-      {compactNumber(downloads)}+<span class="sr-only"> {t.downloads}</span>
-    </span>
+    {
+      files.length > 0 && (
+        <span class="project-stat">
+          <span class="icon-[mdi--tray-arrow-down] size-4" aria-hidden="true" />
+          {compactNumber(downloads)}+<span class="sr-only"> {t.downloads}</span>
+        </span>
+      )
+    }
   </div>
   <div class="mt-6 px-6 sm:pl-[8.5rem] sm:pr-8">
     <LanguageBar {languages} />
   </div>
-  <a href={detailsUrl} class="mt-4 block" tabindex="-1" aria-hidden="true">
-    <Screens {screenshots} />
-  </a>
+  {
+    games.length ? (
+      <div class="project-glow mt-4 px-6 py-6 sm:px-8 sm:py-8">
+        <GameGrid {games} {website} compact />
+      </div>
+    ) : (
+      <a href={detailsUrl} class="mt-4 block" tabindex="-1" aria-hidden="true">
+        <Screens {screenshots} />
+      </a>
+    )
+  }
 </article>

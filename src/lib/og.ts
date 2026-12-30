@@ -69,10 +69,11 @@ export async function renderOgImage({ title, subtitle, icons }: OgImageOptions):
           ]),
           h(
             'div',
-            { flexDirection: 'column', flexShrink: 0 },
-            iconUris.map((src, i) =>
-              h('img', { marginTop: i ? 16 : 0, borderRadius: iconSize / 6 }, undefined, { src, width: iconSize, height: iconSize })
-            )
+            // More than three icons do not fit in one column.
+            icons.length > 3
+              ? { flexWrap: 'wrap', flexShrink: 0, gap: 16, width: iconSize * 2 + 16 }
+              : { flexDirection: 'column', flexShrink: 0, gap: 16 },
+            iconUris.map((src) => h('img', { borderRadius: iconSize / 6 }, undefined, { src, width: iconSize, height: iconSize }))
           ),
         ]),
         h('div', {}),

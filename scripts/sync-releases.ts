@@ -7,6 +7,8 @@
  * - Refreshes src/content/stats.json (stars, downloads, languages), but only when
  *   there is a new post: a changed number alone is not worth a commit and a deploy.
  *   Pass --stats to refresh it anyway (the workflow does so once a week).
+ * - Pass --stats-only to refresh the stats and leave the posts alone. The deploy workflow does
+ *   this before every build, so the site has fresh numbers without commits.
  *
  * Auth is optional: set GITHUB_TOKEN to raise the API rate limit.
  * Run: pnpm tsx scripts/sync-releases.ts
@@ -31,6 +33,7 @@ const REPOS: TrackedRepo[] = [
     postSlug: 'swissknife',
     tag: 'swissknife',
   },
+  { repo: 'Nemu-x/ZeroLuck', name: 'ZeroLuck', postSlug: 'zeroluck', tag: 'zeroluck' },
 ]
 
 // Releases published before this date are never backfilled.
@@ -156,19 +159,24 @@ async function syncStats(): Promise<void> {
   fs.writeFileSync(STATS_FILE, `${JSON.stringify(data, null, 2)}\n`)
 }
 
+const statsOnly = process.argv.includes('--stats-only')
 const createdAll: string[] = []
-for (const entry of REPOS) {
-  createdAll.push(...(await syncPosts(entry)))
+if (!statsOnly) {
+  for (const entry of REPOS) {
+    createdAll.push(...(await syncPosts(entry)))
+  }
 }
 
-if (createdAll.length) {
+if (statsOnly) {
+  console.log('Posts skipped.')
+} else if (createdAll.length) {
   console.log(`Created ${createdAll.length} post(s):`)
   for (const dir of createdAll) console.log(`  ${dir}`)
 } else {
   console.log('No new releases.')
 }
 
-if (createdAll.length || process.argv.includes('--stats')) {
+if (statsOnly || createdAll.length || process.argv.includes('--stats')) {
   // New posts matter more than fresh numbers: if this fails, keep the old stats and let the posts go out.
   try {
     await syncStats()

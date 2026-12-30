@@ -49,6 +49,7 @@ const LANGUAGE_COLORS: Record<string, string> = {
   JavaScript: '#f1e05a',
   CSS: '#8f5fbf',
   C: '#8b8b8b',
+  Rust: '#dea584',
 }
 
 export interface LanguageShare {
